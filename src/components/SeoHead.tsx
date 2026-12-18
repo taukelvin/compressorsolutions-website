@@ -1,0 +1,176 @@
+import { useEffect } from 'react';
+import { type AppRoute, useRouter } from '../context/RouterContext';
+import { useSiteConfig } from '../context/SiteConfigContext';
+
+interface RouteMeta {
+  title: string;
+  description: string;
+  breadcrumbName: string;
+}
+
+const ROUTE_META: Record<AppRoute, RouteMeta> = {
+  '/': {
+    title: 'COMPRESS SYNC SOLUTIONS (PVT) LTD | Screw Compressor Specialists',
+    description:
+      'Industrial screw compressor installation and commissioning, preventative maintenance, fault diagnosis, component replacement, overhauls, system design, and spare parts in Bulawayo, Zimbabwe. Serving industrial customers throughout Zimbabwe.',
+    breadcrumbName: 'Home',
+  },
+  '/about': {
+    title: 'About Us | COMPRESS SYNC SOLUTIONS (PVT) LTD',
+    description:
+      'About COMPRESS SYNC SOLUTIONS (PVT) LTD in Bulawayo, Zimbabwe — Screw Compressor Specialists serving industrial customers throughout Zimbabwe.',
+    breadcrumbName: 'About Us',
+  },
+  '/services': {
+    title: 'Compressor Services | COMPRESS SYNC SOLUTIONS (PVT) LTD',
+    description:
+      'Compressor installation and commissioning, preventative maintenance, fault diagnosis, component replacement, complete overhauls, compressed-air system design, and spare parts and oils supply.',
+    breadcrumbName: 'Compressor Services',
+  },
+  '/projects': {
+    title: 'Projects & Installations | COMPRESS SYNC SOLUTIONS (PVT) LTD',
+    description:
+      'Industrial compressor and air dryer installation projects by COMPRESS SYNC SOLUTIONS (PVT) LTD. Serving industrial customers throughout Zimbabwe.',
+    breadcrumbName: 'Projects & Installations',
+  },
+  '/industries': {
+    title: 'Industries Served | COMPRESS SYNC SOLUTIONS (PVT) LTD',
+    description:
+      'Industrial compressed air support for manufacturing, mining, food processing, engineering and fabrication, and industrial production throughout Zimbabwe.',
+    breadcrumbName: 'Industries Served',
+  },
+  '/expertise': {
+    title: 'Technical Expertise | COMPRESS SYNC SOLUTIONS (PVT) LTD',
+    description:
+      'Rotary screw compressor installation, commissioning, fault diagnosis, sensor/seal/airend/bearing/controller/valve replacement, complete overhauls, and system design across Kaishan, Kaitain, Ingersoll Rand, CompAir, and Atlas Copco.',
+    breadcrumbName: 'Technical Expertise',
+  },
+  '/contact': {
+    title: 'Contact Us | COMPRESS SYNC SOLUTIONS (PVT) LTD',
+    description:
+      'Contact COMPRESS SYNC SOLUTIONS (PVT) LTD in Bulawayo, Zimbabwe. Serving industrial customers throughout Zimbabwe. Call or WhatsApp +263 777 443 154.',
+    breadcrumbName: 'Contact Us',
+  },
+  '/service-desk': {
+    title: 'Service Desk Inbox | COMPRESS SYNC SOLUTIONS (PVT) LTD',
+    description: 'Authenticated enquiry and attachment portal for COMPRESS SYNC SOLUTIONS (PVT) LTD.',
+    breadcrumbName: 'Service Desk',
+  },
+};
+
+function upsertMeta(attrName: 'name' | 'property', attrValue: string, content: string): void {
+  let el = document.querySelector<HTMLMetaElement>(`meta[${attrName}="${attrValue}"]`);
+  if (!el) {
+    el = document.createElement('meta');
+    el.setAttribute(attrName, attrValue);
+    document.head.appendChild(el);
+  }
+  el.setAttribute('content', content);
+}
+
+function upsertLink(rel: string, href: string): void {
+  let el = document.querySelector<HTMLLinkElement>(`link[rel="${rel}"]`);
+  if (!el) {
+    el = document.createElement('link');
+    el.setAttribute('rel', rel);
+    document.head.appendChild(el);
+  }
+  el.setAttribute('href', href);
+}
+
+export function SeoHead() {
+  const { currentRoute } = useRouter();
+  const { config } = useSiteConfig();
+
+  useEffect(() => {
+    const meta = ROUTE_META[currentRoute] ?? ROUTE_META['/'];
+    const origin = window.location.origin;
+    const canonicalUrl = `${origin}${currentRoute === '/' ? '/' : currentRoute}`;
+
+    document.title = meta.title;
+    upsertMeta('name', 'description', meta.description);
+    upsertMeta('property', 'og:title', meta.title);
+    upsertMeta('property', 'og:description', meta.description);
+    upsertMeta('property', 'og:url', canonicalUrl);
+    upsertMeta('property', 'og:type', 'website');
+    upsertMeta('property', 'og:site_name', config.company.legalName);
+    upsertMeta('name', 'twitter:card', 'summary_large_image');
+    upsertMeta('name', 'twitter:title', meta.title);
+    upsertMeta('name', 'twitter:description', meta.description);
+    upsertLink('canonical', canonicalUrl);
+
+    const verificationCode = (
+      (import.meta.env.VITE_GOOGLE_SITE_VERIFICATION as string | undefined) || ''
+    ).trim();
+    if (verificationCode) {
+      upsertMeta('name', 'google-site-verification', verificationCode);
+    }
+
+    const gaId = ((import.meta.env.VITE_GA_MEASUREMENT_ID as string | undefined) || '').trim();
+    if (/^G-[A-Z0-9]+$/i.test(gaId) && !document.getElementById('css-ga4-script')) {
+      const script = document.createElement('script');
+      script.id = 'css-ga4-script';
+      script.async = true;
+      script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`;
+      document.head.appendChild(script);
+
+      const inline = document.createElement('script');
+      inline.id = 'css-ga4-init';
+      inline.textContent = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${gaId}',{anonymize_ip:true});`;
+      document.head.appendChild(inline);
+    }
+
+    const orgSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'LocalBusiness',
+      name: config.company.legalName,
+      url: origin,
+      slogan: config.company.tagline,
+      description: config.company.introSummary,
+      telephone: config.contact.telephoneDisplay,
+      email: config.contact.email,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Bulawayo',
+        addressCountry: 'ZW',
+      },
+      areaServed: {
+        '@type': 'Country',
+        name: 'Zimbabwe',
+      },
+      knowsAbout: [
+        'Compressor installation and commissioning',
+        'Screw compressor services',
+        'Preventative maintenance',
+        'Compressor fault diagnosis',
+        'Compressor component repair and replacement',
+        'Complete screw compressor overhaul services',
+        'Compressed-air system design',
+        'Compressor spare parts and oils',
+      ],
+    };
+
+    const breadcrumbSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement:
+        currentRoute === '/'
+          ? [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` }]
+          : [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
+              { '@type': 'ListItem', position: 2, name: meta.breadcrumbName, item: canonicalUrl },
+            ],
+    };
+
+    let ldScript = document.getElementById('css-structured-data') as HTMLScriptElement | null;
+    if (!ldScript) {
+      ldScript = document.createElement('script');
+      ldScript.id = 'css-structured-data';
+      ldScript.type = 'application/ld+json';
+      document.head.appendChild(ldScript);
+    }
+    ldScript.textContent = JSON.stringify([orgSchema, breadcrumbSchema]);
+  }, [currentRoute, config]);
+
+  return null;
+}

@@ -1,0 +1,67 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+import { Footer } from './components/Footer';
+import { Header } from './components/Header';
+import { SeoHead } from './components/SeoHead';
+import { WhatsAppFloatingButton } from './components/WhatsAppFloatingButton';
+import { RouterProvider, useRouter } from './context/RouterContext';
+import { SiteConfigProvider } from './context/SiteConfigContext';
+import { AboutPage } from './pages/AboutPage';
+import { ContactPage } from './pages/ContactPage';
+import { ExpertisePage } from './pages/ExpertisePage';
+import { HomePage } from './pages/HomePage';
+import { IndustriesPage } from './pages/IndustriesPage';
+import { ProjectsPage } from './pages/ProjectsPage';
+import { ServiceDeskPage } from './pages/ServiceDeskPage';
+import { ServicesPage } from './pages/ServicesPage';
+
+function ActivePage() {
+  const { currentRoute } = useRouter();
+
+  switch (currentRoute) {
+    case '/about':
+      return <AboutPage />;
+    case '/services':
+      return <ServicesPage />;
+    case '/projects':
+      return <ProjectsPage />;
+    case '/industries':
+      return <IndustriesPage />;
+    case '/expertise':
+      return <ExpertisePage />;
+    case '/contact':
+      return <ContactPage />;
+    case '/service-desk':
+      return <ServiceDeskPage />;
+    case '/':
+    default:
+      return <HomePage />;
+  }
+}
+
+export default function App() {
+  return (
+    <RouterProvider>
+      <SiteConfigProvider>
+        <SeoHead />
+        <div className="flex min-h-screen flex-col bg-white text-[#162336]">
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-[#081B33] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+          >
+            Skip to main content
+          </a>
+          <Header />
+          <main id="main-content" className="flex-1">
+            <ActivePage />
+          </main>
+          <Footer />
+          <WhatsAppFloatingButton />
+        </div>
+      </SiteConfigProvider>
+    </RouterProvider>
+  );
+}
