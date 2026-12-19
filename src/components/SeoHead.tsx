@@ -125,6 +125,7 @@ export function SeoHead() {
       '@type': 'LocalBusiness',
       name: config.company.legalName,
       url: origin,
+      logo: `${origin}/favicon-512x512.png`,
       slogan: config.company.tagline,
       description: config.company.introSummary,
       telephone: config.contact.telephoneDisplay,
