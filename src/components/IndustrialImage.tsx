@@ -5,6 +5,7 @@ interface IndustrialImageProps {
   alt: string;
   className?: string;
   aspectClass?: string;
+  imgClassName?: string;
   priority?: boolean;
 }
 
@@ -13,6 +14,7 @@ export function IndustrialImage({
   alt,
   className = '',
   aspectClass = 'aspect-[4/3]',
+  imgClassName = '',
   priority = false,
 }: IndustrialImageProps) {
   const [retryCount, setRetryCount] = useState(0);
@@ -59,7 +61,7 @@ export function IndustrialImage({
         loading="eager"
         decoding={priority ? 'sync' : 'async'}
         onError={handleError}
-        className="block h-full w-full object-cover"
+        className={`block h-full w-full object-cover ${imgClassName}`}
       />
     </div>
   );

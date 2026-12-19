@@ -6,6 +6,18 @@ import { WhatsAppIcon } from '../components/SocialIcons';
 import { useRouter } from '../context/RouterContext';
 import { useSiteConfig } from '../context/SiteConfigContext';
 import { getWhatsAppHref, IMAGES } from '../data/siteConfig';
+import installDigitalControllerImg from '../assets/projects/install_digital_controller.jpg';
+
+const HOME_SERVICE_IMAGE_OVERRIDES: Record<string, { src: string; alt: string }> = {
+  servicing: {
+    src: '/assets/aistudio/IMG-20261207-WA0006_b1a7f885.jpg',
+    alt: 'Open 90 kW industrial rotary screw compressor showing electric drive motor, coupling housing, intake ducting, and screw airend assembly',
+  },
+  'fault-diagnosis': {
+    src: installDigitalControllerImg,
+    alt: 'Industrial rotary screw compressor digital control panel with emergency stop button and service access doors',
+  },
+};
 
 const WHY_CHOOSE_ITEMS = [
   {
@@ -225,44 +237,63 @@ export function HomePage() {
             </a>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
-            {config.services.map((service) => (
-              <article
-                key={service.id}
-                className="flex flex-col justify-between rounded-lg border border-[#CBD6E4] bg-white p-6"
-              >
-                <div>
-                  <p className="font-[family-name:var(--font-mono)] text-xs font-semibold tabular-nums text-[#0D345E]">
-                    {service.number}
-                  </p>
-                  <h3 className="mt-2.5 text-lg font-bold text-[#081B33]">{service.title}</h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#47586E]">
-                    {service.summary}
-                  </p>
-                </div>
+          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {config.services.map((service) => {
+              const cardMedia = HOME_SERVICE_IMAGE_OVERRIDES[service.id] ?? {
+                src: service.image,
+                alt: service.imageAlt,
+              };
+              return (
+                <article
+                  key={service.id}
+                  className="group flex h-full flex-col overflow-hidden rounded-lg border border-[#CBD6E4] bg-white transition-all duration-200 hover:border-[#0D345E] hover:shadow-md"
+                >
+                  <div className="overflow-hidden border-b border-[#E2E9F2] bg-[#081B33]">
+                    <IndustrialImage
+                      src={cardMedia.src}
+                      alt={cardMedia.alt}
+                      aspectClass="aspect-[4/3]"
+                      imgClassName="transition-transform duration-300 group-hover:scale-[1.03]"
+                    />
+                  </div>
 
-                <div className="mt-6 flex items-center justify-between border-t border-[#E2E9F2] pt-4">
-                  <button
-                    type="button"
-                    onClick={() => handleServiceEnquiry(service.title)}
-                    className="inline-flex min-h-[40px] items-center gap-1.5 text-sm font-semibold text-[#C81E3A] hover:text-[#A5162E]"
-                  >
-                    <span>Request Service</span>
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  </button>
-                  <a
-                    href={`/services#${service.slug}`}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      navigate('/services', service.slug);
-                    }}
-                    className="inline-flex min-h-[40px] items-center text-xs font-medium text-[#47586E] hover:text-[#081B33]"
-                  >
-                    Details
-                  </a>
-                </div>
-              </article>
-            ))}
+                  <div className="flex flex-1 flex-col p-5">
+                    <div className="mb-5">
+                      <p className="font-[family-name:var(--font-mono)] text-xs font-semibold tabular-nums text-[#C81E3A]">
+                        {service.number}
+                      </p>
+                      <h3 className="mt-1.5 text-base leading-snug font-bold text-[#081B33]">
+                        {service.title}
+                      </h3>
+                      <p className="mt-2 text-sm leading-relaxed text-[#47586E]">
+                        {service.summary}
+                      </p>
+                    </div>
+
+                    <div className="mt-auto flex items-center justify-between gap-3 border-t border-[#E2E9F2] pt-4">
+                      <button
+                        type="button"
+                        onClick={() => handleServiceEnquiry(service.title)}
+                        className="inline-flex min-h-[38px] items-center gap-1.5 rounded-md bg-[#081B33] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#C81E3A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0D345E]"
+                      >
+                        <span>Request Service</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </button>
+                      <a
+                        href={`/services#${service.slug}`}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          navigate('/services', service.slug);
+                        }}
+                        className="inline-flex min-h-[38px] items-center text-xs font-semibold text-[#0D345E] transition-colors hover:text-[#C81E3A]"
+                      >
+                        Details
+                      </a>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
           </div>
 
           {/* Dedicated Component Replacement & Spare Parts Summary Strip */}
@@ -471,15 +502,14 @@ export function HomePage() {
                 Need Screw Compressor Servicing or Breakdown Repairs?
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-[#47586E]">
-                Submit your compressor brand, model, and symptoms online, or contact us directly on{' '}
-                <a
-                  href={config.contact.telephoneHref}
-                  className="font-semibold text-[#081B33] underline underline-offset-2"
-                >
-                  {config.contact.telephoneDisplay}
-                </a>
-                .
+                Submit your compressor brand, model, and symptoms online, or contact us directly.
               </p>
+              <a
+                href={config.contact.telephoneHref}
+                className="mt-1.5 block w-fit whitespace-nowrap text-sm font-semibold text-[#081B33] underline underline-offset-2"
+              >
+                {config.contact.telephoneDisplay}
+              </a>
               <p className="mt-2 inline-flex items-center gap-1.5 text-xs text-[#47586E]">
                 <MapPin className="h-3.5 w-3.5 text-[#0D345E]" aria-hidden="true" />
                 <span>
