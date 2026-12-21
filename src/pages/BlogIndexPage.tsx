@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen, Mail, Phone } from 'lucide-react';
+import { ArrowRight, BookOpen, Calendar, Mail, Phone } from 'lucide-react';
 import { IndustrialImage } from '../components/IndustrialImage';
 import { WhatsAppIcon } from '../components/SocialIcons';
 import { useRouter } from '../context/RouterContext';
@@ -80,6 +80,11 @@ export function BlogIndexPage() {
                         {post.title}
                       </a>
                     </h2>
+
+                    <p className="mt-2.5 flex items-center gap-1.5 text-xs font-medium text-[#3D5760]">
+                      <Calendar className="h-3.5 w-3.5 shrink-0 text-[#0877C9]" aria-hidden="true" />
+                      <time dateTime={post.publishedDate}>Published {post.publishedLabel}</time>
+                    </p>
 
                     <p className="mt-4 text-sm leading-relaxed text-[#3D5760] sm:text-base">
                       {post.excerpt}

@@ -1,9 +1,9 @@
 import {
   ArrowLeft,
   ArrowRight,
+  Calendar,
   Check,
   ChevronRight,
-  ExternalLink,
   Mail,
   Phone,
 } from 'lucide-react';
@@ -49,7 +49,6 @@ export function BlogPostPage() {
       label: section.heading,
     })),
     { id: 'conclusion', label: 'Conclusion' },
-    { id: 'technical-references', label: 'Technical References' },
   ];
 
   const handleJump = (id: string) => {
@@ -110,6 +109,10 @@ export function BlogPostPage() {
           <h1 className="mt-4 text-3xl font-bold tracking-tight text-[#17343B] sm:text-4xl lg:text-5xl lg:leading-tight">
             {post.title}
           </h1>
+          <p className="mt-4 flex items-center gap-2 text-sm font-medium text-[#3D5760]">
+            <Calendar className="h-4 w-4 shrink-0 text-[#0877C9]" aria-hidden="true" />
+            <time dateTime={post.publishedDate}>Published {post.publishedLabel}</time>
+          </p>
           <p className="mt-4 max-w-3xl text-base leading-relaxed text-[#3D5760] sm:text-lg">
             {post.metaDescription}
           </p>
@@ -266,43 +269,6 @@ export function BlogPostPage() {
                     <p key={idx}>{paragraph}</p>
                   ))}
                 </div>
-              </section>
-
-              {/* Authoritative Technical References */}
-              <section
-                id="technical-references"
-                aria-labelledby="references-heading"
-                className="scroll-mt-24 pt-10"
-              >
-                <h2
-                  id="references-heading"
-                  className="text-2xl font-bold tracking-tight text-[#0877C9]"
-                >
-                  Technical References
-                </h2>
-                <p className="mt-3 text-sm leading-relaxed text-[#3D5760]">
-                  Further independent technical guidance on compressed air efficiency, maintenance
-                  and system management is available from the following organisations:
-                </p>
-                <ul className="mt-4 space-y-3">
-                  {post.references.map((ref) => (
-                    <li
-                      key={ref.url}
-                      className="rounded-lg border border-[#D6E5F3] bg-[#F4F9FF] p-4"
-                    >
-                      <a
-                        href={ref.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0877C9] underline decoration-[#0877C9]/40 underline-offset-2 transition-colors hover:text-[#075A96] hover:decoration-[#075A96]"
-                      >
-                        <span>{ref.label}</span>
-                        <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                      </a>
-                      <p className="mt-1 text-xs leading-relaxed text-[#3D5760]">{ref.context}</p>
-                    </li>
-                  ))}
-                </ul>
               </section>
             </div>
 

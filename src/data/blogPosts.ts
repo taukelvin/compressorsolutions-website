@@ -8,13 +8,6 @@ export interface InternalServiceLink {
   description: string;
 }
 
-export interface ExternalReference {
-  label: string;
-  organisation: string;
-  url: string;
-  context: string;
-}
-
 export interface InlineLink {
   text: string;
   url: string;
@@ -55,7 +48,8 @@ export interface BlogPost {
   sections: BlogSection[];
   conclusionParagraphs: string[];
   relatedServices: InternalServiceLink[];
-  references: ExternalReference[];
+  publishedDate: string;
+  publishedLabel: string;
   ctaHeading: string;
   ctaCopy: string;
   keyTopics: string[];
@@ -275,29 +269,8 @@ export const BLOG_POSTS: BlogPost[] = [
         description: 'Complete screw compressor overhaul and load testing.',
       },
     ],
-    references: [
-      {
-        label: 'Compressed Air and Gas Institute (CAGI)',
-        organisation: 'Compressed Air and Gas Institute',
-        url: 'https://www.cagi.org/',
-        context:
-          'Industry guidance on compressed air system optimisation, equipment sizing and pressure-drop management.',
-      },
-      {
-        label: 'U.S. Department of Energy — Compressed Air Systems',
-        organisation: 'U.S. Department of Energy (EERE / AMO)',
-        url: 'https://www.energy.gov/eere/amo/compressed-air-systems',
-        context:
-          'Technical resources on industrial compressed air efficiency, maintenance practices and energy performance.',
-      },
-      {
-        label: 'Compressed Air Challenge',
-        organisation: 'Compressed Air Challenge',
-        url: 'https://www.compressedairchallenge.org/',
-        context:
-          'Educational materials supporting best-practice operation and maintenance of industrial compressed air systems.',
-      },
-    ],
+    publishedDate: '2026-03-16',
+    publishedLabel: '16 March 2026',
     ctaHeading: 'Need professional air compressor servicing in Bulawayo?',
     ctaCopy:
       'Speak with our team for industrial compressor repairs, preventative maintenance, commissioning and technical support across Zimbabwe.',
@@ -508,29 +481,8 @@ export const BLOG_POSTS: BlogPost[] = [
         description: 'Complete screw compressor overhaul and verification.',
       },
     ],
-    references: [
-      {
-        label: 'Compressed Air Challenge',
-        organisation: 'Compressed Air Challenge',
-        url: 'https://www.compressedairchallenge.org/',
-        context:
-          'Technical guidance on diagnosing pressure instability, air treatment faults and system operating issues.',
-      },
-      {
-        label: 'U.S. Department of Energy — Compressed Air Systems',
-        organisation: 'U.S. Department of Energy (EERE / AMO)',
-        url: 'https://www.energy.gov/eere/amo/compressed-air-systems',
-        context:
-          'Reference guidance on monitoring compressor performance, running cycles and electricity consumption.',
-      },
-      {
-        label: 'Compressed Air and Gas Institute (CAGI)',
-        organisation: 'Compressed Air and Gas Institute',
-        url: 'https://www.cagi.org/',
-        context:
-          'Industry standards and technical information covering industrial rotary screw compressor operation.',
-      },
-    ],
+    publishedDate: '2026-06-18',
+    publishedLabel: '18 June 2026',
     ctaHeading: 'Experiencing compressor problems?',
     ctaCopy:
       'Contact our service team in Bulawayo for systematic fault diagnosis, troubleshooting and industrial compressor repairs across Zimbabwe.',
@@ -742,29 +694,8 @@ export const BLOG_POSTS: BlogPost[] = [
         description: 'Condition assessments across single and multi-unit installations.',
       },
     ],
-    references: [
-      {
-        label: 'Compressed Air and Gas Institute (CAGI)',
-        organisation: 'Compressed Air and Gas Institute',
-        url: 'https://www.cagi.org/',
-        context:
-          'Source reference for industrial compressed air leakage rates (20–30% of output in some poorly maintained systems) and system efficiency.',
-      },
-      {
-        label: 'U.S. Department of Energy — Compressed Air Systems',
-        organisation: 'U.S. Department of Energy (EERE / AMO)',
-        url: 'https://www.energy.gov/eere/amo/compressed-air-systems',
-        context:
-          'Guidance on leak management, ultrasonic leak detection and reducing industrial compressed air electricity costs.',
-      },
-      {
-        label: 'Compressed Air Challenge',
-        organisation: 'Compressed Air Challenge',
-        url: 'https://www.compressedairchallenge.org/',
-        context:
-          'System-level best practices covering distribution networks, storage, air demand and operating pressure management.',
-      },
-    ],
+    publishedDate: '2026-09-09',
+    publishedLabel: '9 September 2026',
     ctaHeading: 'Need assistance with industrial compressor maintenance and troubleshooting?',
     ctaCopy:
       'Get in touch with Compress Sync Solutions for industrial compressor servicing, fault diagnosis and system support in Bulawayo and throughout Zimbabwe.',

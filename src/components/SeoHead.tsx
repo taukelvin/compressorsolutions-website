@@ -132,10 +132,17 @@ export function SeoHead() {
         'keywords',
         [activeBlogPost.primaryKeyword, ...activeBlogPost.secondaryKeywords].join(', '),
       );
+      upsertMeta('property', 'article:published_time', activeBlogPost.publishedDate);
     } else {
       const existingKeywords = document.querySelector<HTMLMetaElement>('meta[name="keywords"]');
       if (existingKeywords) {
         existingKeywords.remove();
+      }
+      const existingPublished = document.querySelector<HTMLMetaElement>(
+        'meta[property="article:published_time"]',
+      );
+      if (existingPublished) {
+        existingPublished.remove();
       }
     }
 
@@ -239,7 +246,7 @@ export function SeoHead() {
           '@type': 'WebPage',
           '@id': canonicalUrl,
         },
-        citation: activeBlogPost.references.map((ref) => ref.url),
+        datePublished: activeBlogPost.publishedDate,
         author: {
           '@type': 'Organization',
           name: 'Compress Sync Solutions',
