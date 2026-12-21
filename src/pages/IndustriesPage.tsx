@@ -16,7 +16,7 @@ export function IndustriesPage() {
           <p className="text-xs font-semibold text-[#0877C9]">
             {config.company.legalName} &middot; Target Industrial Sectors
           </p>
-          <div className="mt-3 h-1 w-14 bg-[#FFC857]" aria-hidden="true" />
+          <div className="mt-3 h-1 w-14 bg-[#0877C9]" aria-hidden="true" />
           <h1 className="mt-4 max-w-3xl text-3xl font-bold tracking-tight text-[#17343B] sm:text-5xl">
             Industries Dependent on Reliable Rotary Screw Air
           </h1>

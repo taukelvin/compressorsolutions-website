@@ -23,7 +23,7 @@ export function ProjectsPage() {
             <p className="text-xs font-semibold text-[#0877C9]">
               {config.company.legalName} &middot; {config.company.positioning}
             </p>
-            <div className="mt-3 h-1 w-14 rounded-xs bg-[#FFC857]" aria-hidden="true" />
+            <div className="mt-3 h-1 w-14 rounded-xs bg-[#0877C9]" aria-hidden="true" />
             <h1 className="mt-4 text-3xl font-bold tracking-tight text-[#17343B] sm:text-5xl">
               Projects &amp; Installations
             </h1>
@@ -101,7 +101,7 @@ export function ProjectsPage() {
                   <div className="overflow-hidden rounded-lg border border-[#B9D2EA] bg-[#17343B] text-white">
                     <div className="flex items-center justify-between border-b border-[#2A4C58] px-4 py-3">
                       <div className="flex items-center gap-2">
-                        <Play className="h-4 w-4 text-[#FFC857]" aria-hidden="true" />
+                        <Play className="h-4 w-4 text-[#35BDB0]" aria-hidden="true" />
                         <span className="text-xs font-semibold tracking-wide text-white">
                           {project.videoTitle || 'Installation Walkthrough Video'}
                         </span>
@@ -110,7 +110,7 @@ export function ProjectsPage() {
                         MP4
                       </span>
                     </div>
-                    <div className="flex justify-center bg-[#0F252A]">
+                    <div className="flex justify-center bg-[#17343B]">
                       <video
                         src={project.video.src}
                         poster={project.video.poster}

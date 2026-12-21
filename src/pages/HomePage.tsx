@@ -66,7 +66,7 @@ export function HomePage() {
               <p className="text-xs font-semibold tracking-wide text-[#0877C9]">
                 {config.company.legalName} &middot; {config.company.positioning}
               </p>
-              <div className="mt-3 h-1 w-16 rounded-xs bg-[#FFC857]" aria-hidden="true" />
+              <div className="mt-3 h-1 w-16 rounded-xs bg-[#0877C9]" aria-hidden="true" />
               <h1 className="mt-5 text-[clamp(2.15rem,4vw,3.5rem)] leading-[1.08] font-bold tracking-tight text-[#17343B]">
                 {config.company.heroHeadline}
               </h1>
@@ -297,7 +297,7 @@ export function HomePage() {
           </div>
 
           {/* Dedicated Component Replacement & Spare Parts Summary Strip */}
-          <div className="mt-8 grid grid-cols-1 gap-6 rounded-lg border border-[#B9D2EA] border-l-4 border-l-[#FFC857] bg-white p-6 lg:grid-cols-12 lg:items-center lg:p-7">
+          <div className="mt-8 grid grid-cols-1 gap-6 rounded-lg border border-[#B9D2EA] border-l-4 border-l-[#35BDB0] bg-white p-6 lg:grid-cols-12 lg:items-center lg:p-7">
             <div className="lg:col-span-7">
               <p className="text-xs font-semibold text-[#0877C9]">
                 Component Repair, Replacement &amp; Consumables
@@ -314,7 +314,7 @@ export function HomePage() {
               <button
                 type="button"
                 onClick={() => handleServiceEnquiry('Compressor spare parts and consumables')}
-                className="inline-flex min-h-[42px] items-center gap-2 rounded-md bg-[#FFC857] px-4 py-2 text-sm font-semibold text-[#17343B] transition-colors hover:bg-[#EBB23E] active:bg-[#D99E2B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0877C9]"
+                className="inline-flex min-h-[42px] items-center gap-2 rounded-md bg-[#35BDB0] px-4 py-2 text-sm font-semibold text-[#17343B] transition-colors hover:bg-[#2AA79B] active:bg-[#228E84] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0877C9]"
               >
                 <span>Enquire About Spare Parts</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -414,7 +414,7 @@ export function HomePage() {
                 e.preventDefault();
                 navigate('/industries');
               }}
-              className="inline-flex min-h-[42px] shrink-0 items-center gap-2 rounded-md bg-[#FFC857] px-4 py-2 text-sm font-semibold text-[#17343B] transition-colors hover:bg-[#EBB23E] active:bg-[#D99E2B]"
+              className="inline-flex min-h-[42px] shrink-0 items-center gap-2 rounded-md bg-[#35BDB0] px-4 py-2 text-sm font-semibold text-[#17343B] transition-colors hover:bg-[#2AA79B] active:bg-[#228E84]"
             >
               <span>Explore Industries Served</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -530,7 +530,7 @@ export function HomePage() {
               </button>
               <a
                 href={config.contact.telephoneHref}
-                className="inline-flex min-h-[46px] items-center gap-2 whitespace-nowrap rounded-md bg-[#FFC857] px-5 py-3 text-sm font-semibold text-[#17343B] transition-colors hover:bg-[#EBB23E] active:bg-[#D99E2B]"
+                className="inline-flex min-h-[46px] items-center gap-2 whitespace-nowrap rounded-md bg-[#35BDB0] px-5 py-3 text-sm font-semibold text-[#17343B] transition-colors hover:bg-[#2AA79B] active:bg-[#228E84]"
               >
                 <Phone className="h-4 w-4" aria-hidden="true" />
                 <span>Call {config.contact.telephoneDisplay}</span>

@@ -24,7 +24,7 @@ export function ServicesPage() {
             <p className="text-xs font-semibold text-[#0877C9]">
               {config.company.legalName} &middot; {config.company.positioning}
             </p>
-            <div className="mt-3 h-1 w-14 rounded-xs bg-[#FFC857]" aria-hidden="true" />
+            <div className="mt-3 h-1 w-14 rounded-xs bg-[#0877C9]" aria-hidden="true" />
             <h1 className="mt-4 text-3xl font-bold tracking-tight text-[#17343B] sm:text-5xl">
               Screw Compressor Services
             </h1>
@@ -175,7 +175,7 @@ export function ServicesPage() {
             </div>
 
             {/* Dedicated Spare Parts & Consumables */}
-            <div className="flex flex-col justify-between rounded-lg border border-[#B9D2EA] border-t-4 border-t-[#FFC857] bg-white p-6 sm:p-8 lg:col-span-7">
+            <div className="flex flex-col justify-between rounded-lg border border-[#B9D2EA] border-t-4 border-t-[#0877C9] bg-white p-6 sm:p-8 lg:col-span-7">
               <div>
                 <p className="text-xs font-semibold text-[#0877C9]">Parts &amp; Lubricants Supply</p>
                 <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#0877C9] sm:text-3xl">
@@ -204,7 +204,7 @@ export function ServicesPage() {
                 <button
                   type="button"
                   onClick={() => handleBookService('Compressor spare parts and consumables')}
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[#FFC857] px-5 py-2.5 text-sm font-semibold text-[#17343B] transition-colors hover:bg-[#EBB23E] active:bg-[#D99E2B]"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[#075A96] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#05487A] active:bg-[#043A62]"
                 >
                   <span>Enquire About Spare Parts &amp; Oils</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />

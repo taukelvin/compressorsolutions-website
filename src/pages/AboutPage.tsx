@@ -18,7 +18,7 @@ export function AboutPage() {
             <p className="text-xs font-semibold text-[#0877C9]">
               About {config.company.legalName} &middot; {config.company.positioning}
             </p>
-            <div className="mt-3 h-1 w-14 bg-[#FFC857]" aria-hidden="true" />
+            <div className="mt-3 h-1 w-14 bg-[#0877C9]" aria-hidden="true" />
             <h1 className="mt-4 text-3xl font-bold tracking-tight text-[#17343B] sm:text-5xl">
               {config.company.legalName}
             </h1>

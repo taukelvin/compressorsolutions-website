@@ -105,7 +105,7 @@ export function BlogPostPage() {
           <p className="text-xs font-semibold text-[#0877C9]">
             {BLOG_COMPANY_CONTACT.company} &middot; {post.category}
           </p>
-          <div className="mt-3 h-1 w-14 bg-[#FFC857]" aria-hidden="true" />
+          <div className="mt-3 h-1 w-14 bg-[#0877C9]" aria-hidden="true" />
           <h1 className="mt-4 text-3xl font-bold tracking-tight text-[#17343B] sm:text-4xl lg:text-5xl lg:leading-tight">
             {post.title}
           </h1>
@@ -275,7 +275,7 @@ export function BlogPostPage() {
             {/* Standardized Customer Enquiry CTA Box */}
             <section
               aria-labelledby="article-cta-heading"
-              className="mt-12 rounded-lg border border-[#B9D2EA] border-t-4 border-t-[#FFC857] bg-[#E8F3FC] p-6 sm:p-8"
+              className="mt-12 rounded-lg border border-[#B9D2EA] border-t-4 border-t-[#0877C9] bg-[#E8F3FC] p-6 sm:p-8"
             >
               <h2
                 id="article-cta-heading"
@@ -352,7 +352,7 @@ export function BlogPostPage() {
                     setPreselectedService(post.enquiryService);
                     navigate('/contact', 'enquiry-form');
                   }}
-                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md bg-[#FFC857] px-5 py-2.5 text-sm font-semibold text-[#17343B] transition-colors hover:bg-[#EBB23E] active:bg-[#D99E2B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0877C9]"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md bg-[#35BDB0] px-5 py-2.5 text-sm font-semibold text-[#17343B] transition-colors hover:bg-[#2AA79B] active:bg-[#228E84] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0877C9]"
                 >
                   <span>Request a Quotation</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />

@@ -18,7 +18,7 @@ export function BlogIndexPage() {
             <p className="text-xs font-semibold text-[#0877C9]">
               {BLOG_COMPANY_CONTACT.company} &middot; Technical Blog
             </p>
-            <div className="mt-3 h-1 w-14 bg-[#FFC857]" aria-hidden="true" />
+            <div className="mt-3 h-1 w-14 bg-[#0877C9]" aria-hidden="true" />
             <h1 className="mt-4 text-3xl font-bold tracking-tight text-[#17343B] sm:text-5xl">
               Industrial Compressed Air Guides &amp; Technical Articles
             </h1>
@@ -171,7 +171,7 @@ export function BlogIndexPage() {
                     setPreselectedService('Preventative maintenance');
                     navigate('/contact', 'enquiry-form');
                   }}
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[#FFC857] px-5 py-2.5 text-sm font-semibold text-[#17343B] transition-colors hover:bg-[#EBB23E] active:bg-[#D99E2B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0877C9]"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[#35BDB0] px-5 py-2.5 text-sm font-semibold text-[#17343B] transition-colors hover:bg-[#2AA79B] active:bg-[#228E84] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0877C9]"
                 >
                   <span>Request a Quotation</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />

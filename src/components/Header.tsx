@@ -152,7 +152,7 @@ export function Header() {
                   }`}
                 >
                   <span>{item.label}</span>
-                  {active && <span className="h-1.5 w-4 rounded-xs bg-[#FFC857]" aria-hidden="true" />}
+                  {active && <span className="h-1.5 w-4 rounded-xs bg-[#0877C9]" aria-hidden="true" />}
                 </a>
               );
             })}

@@ -199,7 +199,7 @@ export function ServiceDeskPage() {
       <section className="border-b border-[#D6E5F3] bg-[#F4F9FF] py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p className="text-xs font-semibold text-[#0877C9]">{config.company.legalName}</p>
-          <div className="mt-2 h-1 w-12 bg-[#FFC857]" aria-hidden="true" />
+          <div className="mt-2 h-1 w-12 bg-[#0877C9]" aria-hidden="true" />
           <h1 className="mt-3 text-3xl font-bold tracking-tight text-[#17343B]">
             Service Desk Enquiry &amp; Attachment Inbox
           </h1>

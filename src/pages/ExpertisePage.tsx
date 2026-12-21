@@ -18,7 +18,7 @@ export function ExpertisePage() {
             <p className="text-xs font-semibold text-[#0877C9]">
               {config.company.legalName} &middot; Technical Expertise
             </p>
-            <div className="mt-3 h-1 w-14 bg-[#FFC857]" aria-hidden="true" />
+            <div className="mt-3 h-1 w-14 bg-[#0877C9]" aria-hidden="true" />
             <h1 className="mt-4 text-3xl font-bold tracking-tight text-[#17343B] sm:text-5xl">
               Rotary Screw Compressor Expertise &amp; Credentials
             </h1>
@@ -100,7 +100,7 @@ export function ExpertisePage() {
               </article>
             ))}
 
-            <article className="rounded-lg border border-[#B9D2EA] border-t-2 border-t-[#FFC857] bg-white p-6 sm:p-8">
+            <article className="rounded-lg border border-[#B9D2EA] border-t-2 border-t-[#0877C9] bg-white p-6 sm:p-8">
               <div className="border-b border-[#D6E5F3] pb-4">
                 <p className="font-[family-name:var(--font-mono)] text-xs font-semibold tabular-nums text-[#0877C9]">
                   04

@@ -102,7 +102,7 @@ export function ProjectMediaGallery({
           role="dialog"
           aria-modal="true"
           aria-label={`${projectTitle} — ${activePhoto.caption}`}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F252A]/92 p-4 sm:p-6"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#17343B]/92 p-4 sm:p-6"
           onClick={() => setActiveIndex(null)}
         >
           <div
@@ -128,7 +128,7 @@ export function ProjectMediaGallery({
             </div>
 
             {/* Image Stage */}
-            <div className="relative flex flex-1 items-center justify-center overflow-hidden bg-[#0F252A] p-3 sm:p-6">
+            <div className="relative flex flex-1 items-center justify-center overflow-hidden bg-[#17343B] p-3 sm:p-6">
               <img
                 src={activePhoto.src}
                 alt={activePhoto.alt}
@@ -168,7 +168,7 @@ export function ProjectMediaGallery({
                   aria-current={idx === activeIndex ? 'true' : undefined}
                   className={`h-12 w-16 overflow-hidden rounded border transition-opacity ${
                     idx === activeIndex
-                      ? 'border-[#FFC857] opacity-100 ring-1 ring-[#FFC857]'
+                      ? 'border-[#35BDB0] opacity-100 ring-1 ring-[#35BDB0]'
                       : 'border-[#2A4C58] opacity-60 hover:opacity-100'
                   }`}
                 >

@@ -355,7 +355,7 @@ export function EnquiryForm() {
                 // Ignore clipboard denial
               }
             }}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[#FFC857] px-4 py-2 text-sm font-semibold text-[#17343B] transition-colors hover:bg-[#EBB23E] active:bg-[#D99E2B]"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[#35BDB0] px-4 py-2 text-sm font-semibold text-[#17343B] transition-colors hover:bg-[#2AA79B] active:bg-[#228E84]"
           >
             <Copy className="h-4 w-4" aria-hidden="true" />
             <span>{copiedSummary ? 'Summary Copied' : 'Copy Enquiry Summary'}</span>

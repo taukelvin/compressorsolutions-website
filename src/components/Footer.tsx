@@ -42,7 +42,7 @@ export function Footer() {
             <p className="mt-1 text-sm font-medium text-[#D6E5F3]">
               {config.company.positioning} &middot; {config.company.tagline}
             </p>
-            <div className="mt-3 h-0.5 w-14 bg-[#FFC857]" aria-hidden="true" />
+            <div className="mt-3 h-0.5 w-14 bg-[#35BDB0]" aria-hidden="true" />
             <p className="mt-4 max-w-md text-sm leading-relaxed text-[#CFE0EE]">
               {config.company.introSummary}
             </p>
@@ -53,7 +53,7 @@ export function Footer() {
                   setPreselectedService('Screw compressor servicing');
                   navigate('/contact', 'enquiry-form');
                 }}
-                className="inline-flex min-h-[42px] items-center gap-2 rounded-md bg-[#FFC857] px-4 py-2 text-sm font-semibold text-[#17343B] transition-colors hover:bg-[#EBB23E] active:bg-[#D99E2B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="inline-flex min-h-[42px] items-center gap-2 rounded-md bg-[#0877C9] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#075A96] active:bg-[#05487A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 <span>Request Servicing</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -62,7 +62,7 @@ export function Footer() {
                 href={getWhatsAppHref()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[42px] items-center gap-2 rounded-md border border-[#35BDB0]/55 bg-[#0F252A]/60 px-4 py-2 text-sm font-medium text-white transition-colors hover:border-[#25D366] hover:bg-[#0F252A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="inline-flex min-h-[42px] items-center gap-2 rounded-md border border-[#35BDB0]/55 bg-[#17343B] px-4 py-2 text-sm font-medium text-white transition-colors hover:border-[#25D366] hover:bg-[#075A96]/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 <WhatsAppIcon className="h-5 w-5" />
                 <span>WhatsApp Enquiry</span>
@@ -101,7 +101,7 @@ export function Footer() {
                 <span className="block text-xs font-medium text-[#8FC9F5]">Telephone</span>
                 <a
                   href={config.contact.telephoneHref}
-                  className="font-medium text-white transition-colors hover:text-[#FFC857]"
+                  className="font-medium text-white transition-colors hover:text-[#35BDB0]"
                 >
                   {config.contact.telephoneDisplay}
                 </a>
@@ -122,7 +122,7 @@ export function Footer() {
                 <span className="block text-xs font-medium text-[#8FC9F5]">Email</span>
                 <a
                   href={`mailto:${config.contact.email}`}
-                  className="font-medium text-white transition-colors hover:text-[#FFC857]"
+                  className="font-medium text-white transition-colors hover:text-[#35BDB0]"
                 >
                   {config.contact.email}
                 </a>
