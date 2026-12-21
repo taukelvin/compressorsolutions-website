@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { type AppRoute, useRouter } from '../context/RouterContext';
 import { useSiteConfig } from '../context/SiteConfigContext';
+import { getBlogPostByRoute } from '../data/blogPosts';
 
 interface RouteMeta {
   title: string;
@@ -45,6 +46,30 @@ const ROUTE_META: Record<AppRoute, RouteMeta> = {
       'Rotary screw compressor installation, commissioning, fault diagnosis, sensor/seal/airend/bearing/controller/valve replacement, complete overhauls, and system design across Kaishan, Kaitain, Ingersoll Rand, CompAir, and Atlas Copco.',
     breadcrumbName: 'Technical Expertise',
   },
+  '/blog': {
+    title: 'Technical Blog & Maintenance Guides | Compress Sync Solutions',
+    description:
+      'Practical industrial air compressor maintenance guides and technical insights for manufacturers, workshops and industrial facilities in Bulawayo and throughout Zimbabwe.',
+    breadcrumbName: 'Blog',
+  },
+  '/blog/industrial-air-compressor-maintenance-zimbabwe': {
+    title: 'Industrial Air Compressor Maintenance in Zimbabwe | Compress Sync Solutions',
+    description:
+      'Discover why regular industrial air compressor maintenance is essential for equipment reliability, energy efficiency and reduced production downtime in Zimbabwe.',
+    breadcrumbName: 'Why Regular Air Compressor Maintenance Matters for Industrial Operations',
+  },
+  '/blog/signs-industrial-air-compressor-needs-repair': {
+    title: '7 Signs Your Industrial Air Compressor Needs Repair | Zimbabwe',
+    description:
+      'Learn seven warning signs of industrial air compressor failure, from overheating and unusual noise to pressure fluctuations. Know when to seek professional compressor repairs.',
+    breadcrumbName: '7 Warning Signs Your Industrial Air Compressor Needs Immediate Attention',
+  },
+  '/blog/compressed-air-leaks-industrial-costs': {
+    title: 'Compressed Air Leaks: Causes, Costs and Prevention | Zimbabwe',
+    description:
+      'Discover how compressed air leaks increase electricity costs, reduce system pressure and affect industrial productivity. Learn how businesses can identify and prevent air leaks.',
+    breadcrumbName: 'How Compressed Air Leaks Increase Industrial Operating Costs',
+  },
   '/contact': {
     title: 'Contact Us | COMPRESS SYNC SOLUTIONS (PVT) LTD',
     description:
@@ -87,17 +112,32 @@ export function SeoHead() {
     const origin = window.location.origin;
     const canonicalUrl = `${origin}${currentRoute === '/' ? '/' : currentRoute}`;
 
+    const activeBlogPost = getBlogPostByRoute(currentRoute);
+
     document.title = meta.title;
     upsertMeta('name', 'description', meta.description);
     upsertMeta('property', 'og:title', meta.title);
     upsertMeta('property', 'og:description', meta.description);
     upsertMeta('property', 'og:url', canonicalUrl);
-    upsertMeta('property', 'og:type', 'website');
+    upsertMeta('property', 'og:type', activeBlogPost ? 'article' : 'website');
     upsertMeta('property', 'og:site_name', config.company.legalName);
     upsertMeta('name', 'twitter:card', 'summary_large_image');
     upsertMeta('name', 'twitter:title', meta.title);
     upsertMeta('name', 'twitter:description', meta.description);
     upsertLink('canonical', canonicalUrl);
+
+    if (activeBlogPost) {
+      upsertMeta(
+        'name',
+        'keywords',
+        [activeBlogPost.primaryKeyword, ...activeBlogPost.secondaryKeywords].join(', '),
+      );
+    } else {
+      const existingKeywords = document.querySelector<HTMLMetaElement>('meta[name="keywords"]');
+      if (existingKeywords) {
+        existingKeywords.remove();
+      }
+    }
 
     const verificationCode = (
       (import.meta.env.VITE_GOOGLE_SITE_VERIFICATION as string | undefined) || ''
@@ -157,11 +197,65 @@ export function SeoHead() {
       itemListElement:
         currentRoute === '/'
           ? [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` }]
-          : [
-              { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
-              { '@type': 'ListItem', position: 2, name: meta.breadcrumbName, item: canonicalUrl },
-            ],
+          : activeBlogPost
+            ? [
+                { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
+                { '@type': 'ListItem', position: 2, name: 'Blog', item: `${origin}/blog` },
+                {
+                  '@type': 'ListItem',
+                  position: 3,
+                  name: activeBlogPost.title,
+                  item: canonicalUrl,
+                },
+              ]
+            : [
+                { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
+                {
+                  '@type': 'ListItem',
+                  position: 2,
+                  name: meta.breadcrumbName,
+                  item: canonicalUrl,
+                },
+              ],
     };
+
+    const schemas: Array<Record<string, unknown>> = [orgSchema, breadcrumbSchema];
+
+    if (activeBlogPost) {
+      const absoluteImageUrl = /^https?:\/\//i.test(activeBlogPost.heroImage)
+        ? activeBlogPost.heroImage
+        : `${origin}${activeBlogPost.heroImage.startsWith('/') ? '' : '/'}${activeBlogPost.heroImage}`;
+
+      schemas.push({
+        '@context': 'https://schema.org',
+        '@type': 'BlogPosting',
+        headline: activeBlogPost.title,
+        alternativeHeadline: activeBlogPost.seoTitle,
+        description: activeBlogPost.metaDescription,
+        keywords: [activeBlogPost.primaryKeyword, ...activeBlogPost.secondaryKeywords].join(', '),
+        image: absoluteImageUrl,
+        inLanguage: 'en-ZW',
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': canonicalUrl,
+        },
+        citation: activeBlogPost.references.map((ref) => ref.url),
+        author: {
+          '@type': 'Organization',
+          name: 'Compress Sync Solutions',
+          url: origin,
+        },
+        publisher: {
+          '@type': 'Organization',
+          name: 'Compress Sync Solutions',
+          url: origin,
+          logo: {
+            '@type': 'ImageObject',
+            url: `${origin}/favicon-512x512.png`,
+          },
+        },
+      });
+    }
 
     let ldScript = document.getElementById('css-structured-data') as HTMLScriptElement | null;
     if (!ldScript) {
@@ -170,7 +264,7 @@ export function SeoHead() {
       ldScript.type = 'application/ld+json';
       document.head.appendChild(ldScript);
     }
-    ldScript.textContent = JSON.stringify([orgSchema, breadcrumbSchema]);
+    ldScript.textContent = JSON.stringify(schemas);
   }, [currentRoute, config]);
 
   return null;

@@ -5,23 +5,34 @@
   --font-sans: "Public Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-navy-950: #061526;
-  --color-navy-900: #081b33;
-  --color-blue-900: #0d345e;
-  --color-blue-800: #14487a;
-  --color-steel-100: #f4f7fb;
-  --color-steel-200: #e2e9f2;
-  --color-steel-300: #c7d4e4;
-  --color-crimson-600: #c81e3a;
-  --color-crimson-700: #a5162e;
-  --color-rose-500: #d92b6b;
+  --color-industrial-800: #043a62;
+  --color-industrial-700: #05487a;
+  --color-industrial-600: #075a96;
+  --color-industrial-500: #0877c9;
+  --color-industrial-50: #e8f3fc;
+
+  --color-turquoise-500: #35bdb0;
+  --color-turquoise-200: #b8e6e1;
+
+  --color-amber-600: #d99e2b;
+  --color-amber-500: #ebb23e;
+  --color-amber-400: #ffc857;
+
+  --color-surface-soft: #f4f9ff;
+  --color-surface-border: #d6e5f3;
+  --color-surface-strong-border: #b9d2ea;
+
+  --color-charcoal-950: #0f252a;
+  --color-charcoal-900: #17343b;
+  --color-charcoal-700: #3d5760;
+  --color-charcoal-500: #5a747e;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
-    color: #162336;
+    color: #17343b;
     background-color: #ffffff;
   }
 

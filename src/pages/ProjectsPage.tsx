@@ -17,17 +17,17 @@ export function ProjectsPage() {
   return (
     <div>
       {/* Header Banner */}
-      <section className="bg-[#081B33] py-14 text-white lg:py-16">
+      <section className="border-b border-[#D6E5F3] bg-[#F4F9FF] py-14 text-[#17343B] lg:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            <p className="text-xs font-semibold text-[#CBD6E4]">
+            <p className="text-xs font-semibold text-[#0877C9]">
               {config.company.legalName} &middot; {config.company.positioning}
             </p>
-            <div className="mt-3 h-0.5 w-14 bg-[#C81E3A]" aria-hidden="true" />
-            <h1 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-5xl">
+            <div className="mt-3 h-1 w-14 rounded-xs bg-[#FFC857]" aria-hidden="true" />
+            <h1 className="mt-4 text-3xl font-bold tracking-tight text-[#17343B] sm:text-5xl">
               Projects &amp; Installations
             </h1>
-            <p className="mt-4 text-base leading-relaxed text-[#CBD6E4]">
+            <p className="mt-4 text-base leading-relaxed text-[#3D5760]">
               Industrial compressed air installations, servicing, air dryer integration, and rotary screw compressor commissioning delivered by {config.company.legalName}.
             </p>
           </div>
@@ -35,39 +35,39 @@ export function ProjectsPage() {
       </section>
 
       {/* Project Showcase */}
-      <section className="divide-y divide-[#CBD6E4] bg-white">
+      <section className="divide-y divide-[#D6E5F3] bg-white">
         {config.projects.map((project, index) => (
           <article
             key={project.id}
             id={project.slug}
-            className={`scroll-mt-24 py-14 lg:py-16 ${index % 2 === 1 ? 'bg-[#F4F7FB]' : 'bg-white'}`}
+            className={`scroll-mt-24 py-14 lg:py-16 ${index % 2 === 1 ? 'bg-[#F4F9FF]' : 'bg-white'}`}
           >
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
               {/* Project Overview + Scope */}
-              <div className="grid grid-cols-1 gap-8 border-b border-[#E2E9F2] pb-10 lg:grid-cols-12 lg:gap-12">
+              <div className="grid grid-cols-1 gap-8 border-b border-[#D6E5F3] pb-10 lg:grid-cols-12 lg:gap-12">
                 <div className="lg:col-span-7">
                   <div className="flex flex-wrap items-center gap-3">
-                    <span className="font-[family-name:var(--font-mono)] text-xs font-semibold tabular-nums text-[#C81E3A]">
+                    <span className="font-[family-name:var(--font-mono)] text-xs font-semibold tabular-nums text-[#0877C9]">
                       Project {project.number}
                     </span>
-                    <span className="text-xs text-[#CBD6E4]" aria-hidden="true">
+                    <span className="text-xs text-[#B9D2EA]" aria-hidden="true">
                       /
                     </span>
-                    <span className="text-xs font-medium text-[#0D345E]">{project.category}</span>
+                    <span className="text-xs font-medium text-[#3D5760]">{project.category}</span>
                   </div>
 
-                  <h2 className="mt-2.5 text-2xl font-bold tracking-tight text-[#081B33] sm:text-4xl">
+                  <h2 className="mt-2.5 text-2xl font-bold tracking-tight text-[#0877C9] sm:text-4xl">
                     {project.title}
                   </h2>
-                  <p className="mt-4 text-base leading-relaxed text-[#47586E]">
+                  <p className="mt-4 text-base leading-relaxed text-[#3D5760]">
                     {project.description}
                   </p>
 
-                  <ul className="mt-6 space-y-2.5 border-t border-[#E2E9F2] pt-5">
+                  <ul className="mt-6 space-y-2.5 border-t border-[#D6E5F3] pt-5">
                     {project.scopePoints.map((point) => (
-                      <li key={point} className="flex items-start gap-2.5 text-sm text-[#162336]">
+                      <li key={point} className="flex items-start gap-2.5 text-sm text-[#17343B]">
                         <Check
-                          className="mt-0.5 h-4 w-4 shrink-0 text-[#0D345E]"
+                          className="mt-0.5 h-4 w-4 shrink-0 text-[#0877C9]"
                           aria-hidden="true"
                         />
                         <span>{point}</span>
@@ -79,7 +79,7 @@ export function ProjectsPage() {
                     <button
                       type="button"
                       onClick={() => handleProjectEnquiry(project.enquiryService)}
-                      className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[#C81E3A] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#A5162E]"
+                      className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[#075A96] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#05487A] active:bg-[#043A62]"
                     >
                       <span>{project.ctaLabel || 'Enquire About Compressor Installation'}</span>
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -88,7 +88,7 @@ export function ProjectsPage() {
                       href={getWhatsAppHref()}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-[#CBD6E4] bg-white px-4 py-2.5 text-sm font-medium text-[#081B33] transition-colors hover:border-[#25D366] hover:bg-[#F4F7FB]"
+                      className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-[#B9D2EA] bg-white px-4 py-2.5 text-sm font-medium text-[#17343B] transition-colors hover:border-[#25D366] hover:bg-[#E8F3FC]/60"
                     >
                       <WhatsAppIcon className="h-5 w-5" />
                       <span>WhatsApp Enquiry</span>
@@ -98,19 +98,19 @@ export function ProjectsPage() {
 
                 {/* Project Video Card */}
                 <div className="lg:col-span-5">
-                  <div className="overflow-hidden rounded-lg border border-[#CBD6E4] bg-[#081B33] text-white">
-                    <div className="flex items-center justify-between border-b border-[#14375E] px-4 py-3">
+                  <div className="overflow-hidden rounded-lg border border-[#B9D2EA] bg-[#17343B] text-white">
+                    <div className="flex items-center justify-between border-b border-[#2A4C58] px-4 py-3">
                       <div className="flex items-center gap-2">
-                        <Play className="h-4 w-4 text-[#F18BA5]" aria-hidden="true" />
+                        <Play className="h-4 w-4 text-[#FFC857]" aria-hidden="true" />
                         <span className="text-xs font-semibold tracking-wide text-white">
                           {project.videoTitle || 'Installation Walkthrough Video'}
                         </span>
                       </div>
-                      <span className="font-[family-name:var(--font-mono)] text-[11px] text-[#9DB2CC]">
+                      <span className="font-[family-name:var(--font-mono)] text-[11px] text-[#8FC9F5]">
                         MP4
                       </span>
                     </div>
-                    <div className="flex justify-center bg-[#040F1E]">
+                    <div className="flex justify-center bg-[#0F252A]">
                       <video
                         src={project.video.src}
                         poster={project.video.poster}
@@ -123,8 +123,8 @@ export function ProjectsPage() {
                         Your browser does not support embedded HTML5 video.
                       </video>
                     </div>
-                    <div className="border-t border-[#14375E] px-4 py-3">
-                      <p className="text-xs leading-relaxed text-[#CBD6E4]">
+                    <div className="border-t border-[#2A4C58] px-4 py-3">
+                      <p className="text-xs leading-relaxed text-[#D6E5F3]">
                         {project.video.caption}
                       </p>
                     </div>
@@ -136,12 +136,12 @@ export function ProjectsPage() {
               <div className="mt-10">
                 <div className="mb-5 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
                   <div>
-                    <p className="text-xs font-semibold text-[#0D345E]">Project Gallery</p>
-                    <h3 className="mt-1 text-xl font-bold text-[#081B33]">
+                    <p className="text-xs font-semibold text-[#0877C9]">Project Gallery</p>
+                    <h3 className="mt-1 text-xl font-bold text-[#0877C9]">
                       Compressor &amp; System Photography
                     </h3>
                   </div>
-                  <p className="text-xs text-[#47586E]">
+                  <p className="text-xs text-[#3D5760]">
                     Select any photograph to enlarge for closer mechanical inspection.
                   </p>
                 </div>

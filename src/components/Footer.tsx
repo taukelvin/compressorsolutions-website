@@ -11,6 +11,7 @@ const FOOTER_LINKS: Array<{ label: string; route: AppRoute }> = [
   { label: 'Projects & Installations', route: '/projects' },
   { label: 'Industries Served', route: '/industries' },
   { label: 'Technical Expertise', route: '/expertise' },
+  { label: 'Blog & Insights', route: '/blog' },
   { label: 'Contact Us', route: '/contact' },
 ];
 
@@ -30,7 +31,7 @@ export function Footer() {
   const { config, setPreselectedService } = useSiteConfig();
 
   return (
-    <footer className="border-t border-[#14375E] bg-[#081B33] text-white">
+    <footer className="border-t-2 border-[#0877C9] bg-[#17343B] text-white">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           {/* Column 1: Corporate Identity */}
@@ -38,11 +39,11 @@ export function Footer() {
             <p className="font-[family-name:var(--font-display)] text-lg font-bold tracking-tight text-white">
               {config.company.legalName}
             </p>
-            <p className="mt-1 text-sm font-medium text-[#CBD6E4]">
+            <p className="mt-1 text-sm font-medium text-[#D6E5F3]">
               {config.company.positioning} &middot; {config.company.tagline}
             </p>
-            <div className="mt-3 h-0.5 w-14 bg-[#C81E3A]" aria-hidden="true" />
-            <p className="mt-4 max-w-md text-sm leading-relaxed text-[#B6C7DC]">
+            <div className="mt-3 h-0.5 w-14 bg-[#FFC857]" aria-hidden="true" />
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-[#CFE0EE]">
               {config.company.introSummary}
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -52,7 +53,7 @@ export function Footer() {
                   setPreselectedService('Screw compressor servicing');
                   navigate('/contact', 'enquiry-form');
                 }}
-                className="inline-flex min-h-[42px] items-center gap-2 rounded-md bg-[#C81E3A] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#A5162E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="inline-flex min-h-[42px] items-center gap-2 rounded-md bg-[#FFC857] px-4 py-2 text-sm font-semibold text-[#17343B] transition-colors hover:bg-[#EBB23E] active:bg-[#D99E2B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 <span>Request Servicing</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -61,7 +62,7 @@ export function Footer() {
                 href={getWhatsAppHref()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[42px] items-center gap-2 rounded-md border border-[#2C5582] bg-[#0D345E]/60 px-4 py-2 text-sm font-medium text-white transition-colors hover:border-[#25D366] hover:bg-[#0D345E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="inline-flex min-h-[42px] items-center gap-2 rounded-md border border-[#35BDB0]/55 bg-[#0F252A]/60 px-4 py-2 text-sm font-medium text-white transition-colors hover:border-[#25D366] hover:bg-[#0F252A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 <WhatsAppIcon className="h-5 w-5" />
                 <span>WhatsApp Enquiry</span>
@@ -71,7 +72,7 @@ export function Footer() {
 
           {/* Column 2: Site Navigation */}
           <div className="md:col-span-3">
-            <h2 className="text-sm font-semibold tracking-tight text-white">Navigation</h2>
+            <h2 className="text-sm font-semibold tracking-tight text-[#8FC9F5]">Navigation</h2>
             <ul className="mt-4 space-y-2.5">
               {FOOTER_LINKS.map((item) => (
                 <li key={item.route}>
@@ -81,7 +82,7 @@ export function Footer() {
                       e.preventDefault();
                       navigate(item.route);
                     }}
-                    className="text-sm text-[#B6C7DC] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                    className="text-sm text-[#CFE0EE] transition-colors hover:text-[#35BDB0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                   >
                     {item.label}
                   </a>
@@ -92,21 +93,21 @@ export function Footer() {
 
           {/* Column 3: Direct Contact Details */}
           <div className="md:col-span-4">
-            <h2 className="text-sm font-semibold tracking-tight text-white">
+            <h2 className="text-sm font-semibold tracking-tight text-[#8FC9F5]">
               Direct Contact
             </h2>
             <div className="mt-4 space-y-3 text-sm">
               <div>
-                <span className="block text-xs font-medium text-[#9DB2CC]">Telephone</span>
+                <span className="block text-xs font-medium text-[#8FC9F5]">Telephone</span>
                 <a
                   href={config.contact.telephoneHref}
-                  className="font-medium text-white transition-colors hover:text-[#F18BA5]"
+                  className="font-medium text-white transition-colors hover:text-[#FFC857]"
                 >
                   {config.contact.telephoneDisplay}
                 </a>
               </div>
               <div>
-                <span className="block text-xs font-medium text-[#9DB2CC]">WhatsApp</span>
+                <span className="block text-xs font-medium text-[#8FC9F5]">WhatsApp</span>
                 <a
                   href={getWhatsAppHref()}
                   target="_blank"
@@ -118,25 +119,25 @@ export function Footer() {
                 </a>
               </div>
               <div>
-                <span className="block text-xs font-medium text-[#9DB2CC]">Email</span>
+                <span className="block text-xs font-medium text-[#8FC9F5]">Email</span>
                 <a
                   href={`mailto:${config.contact.email}`}
-                  className="font-medium text-white transition-colors hover:text-[#F18BA5]"
+                  className="font-medium text-white transition-colors hover:text-[#FFC857]"
                 >
                   {config.contact.email}
                 </a>
               </div>
               <div>
-                <span className="block text-xs font-medium text-[#9DB2CC]">Location &amp; Coverage</span>
+                <span className="block text-xs font-medium text-[#8FC9F5]">Location &amp; Coverage</span>
                 <span className="block font-medium text-white">{config.contact.location}</span>
-                <span className="mt-0.5 block text-xs text-[#CBD6E4]">
+                <span className="mt-0.5 block text-xs text-[#D6E5F3]">
                   {config.contact.serviceCoverage}
                 </span>
               </div>
 
               {config.socialLinks.length > 0 && (
                 <div className="pt-2">
-                  <span className="block text-xs font-medium text-[#9DB2CC]">Social Profiles</span>
+                  <span className="block text-xs font-medium text-[#8FC9F5]">Social Profiles</span>
                   <div className="mt-2 flex flex-wrap items-center gap-3">
                     {config.socialLinks.map((social) => (
                       <a
@@ -144,7 +145,7 @@ export function Footer() {
                         href={social.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 text-sm text-white hover:text-[#F18BA5]"
+                        className="inline-flex items-center gap-2 text-sm text-white hover:text-[#35BDB0]"
                       >
                         {renderSocialIcon(social.platform)}
                         <span>{social.label}</span>
@@ -157,7 +158,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-[#14375E] pt-8 text-xs text-[#9DB2CC] sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-3 border-t border-[#2A4C58] pt-8 text-xs text-[#A9C7DC] sm:flex-row sm:items-center sm:justify-between">
           <span>
             &copy; {new Date().getFullYear()} {config.company.legalName}
           </span>

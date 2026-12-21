@@ -65,11 +65,11 @@ export function ProjectMediaGallery({
             type="button"
             onClick={() => setActiveIndex(index)}
             aria-label={`Enlarge photograph ${index + 1} of ${photos.length}: ${photo.caption}`}
-            className="group flex flex-col overflow-hidden rounded-lg border border-[#CBD6E4] bg-white text-left transition-colors hover:border-[#0D345E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0D345E]"
+            className="group flex flex-col overflow-hidden rounded-lg border border-[#B9D2EA] bg-white text-left transition-colors hover:border-[#0877C9] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0877C9]"
           >
             <div
               className={`relative aspect-[4/3] w-full overflow-hidden ${
-                fit === 'contain' ? 'bg-[#081B33]' : 'bg-[#081B33]/5'
+                fit === 'contain' ? 'bg-[#17343B]' : 'bg-[#E8F3FC]'
               }`}
             >
               <img
@@ -81,14 +81,14 @@ export function ProjectMediaGallery({
                   fit === 'contain' ? 'object-contain p-1.5' : 'object-cover'
                 }`}
               />
-              <span className="absolute right-2.5 bottom-2.5 inline-flex items-center gap-1 rounded bg-[#081B33]/85 px-2.5 py-1 text-xs font-medium text-white">
+              <span className="absolute right-2.5 bottom-2.5 inline-flex items-center gap-1 rounded bg-[#17343B]/90 px-2.5 py-1 text-xs font-medium text-white">
                 <Expand className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Enlarge</span>
               </span>
             </div>
             <div className="flex flex-1 flex-col justify-between p-3.5">
-              <p className="text-xs font-semibold text-[#081B33]">{photo.caption}</p>
-              <p className="mt-1 font-[family-name:var(--font-mono)] text-[11px] text-[#47586E] tabular-nums">
+              <p className="text-xs font-semibold text-[#17343B]">{photo.caption}</p>
+              <p className="mt-1 font-[family-name:var(--font-mono)] text-[11px] font-medium text-[#0877C9] tabular-nums">
                 Photo {String(index + 1).padStart(2, '0')} / {String(photos.length).padStart(2, '0')}
               </p>
             </div>
@@ -102,18 +102,18 @@ export function ProjectMediaGallery({
           role="dialog"
           aria-modal="true"
           aria-label={`${projectTitle} — ${activePhoto.caption}`}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#081B33]/92 p-4 sm:p-6"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F252A]/92 p-4 sm:p-6"
           onClick={() => setActiveIndex(null)}
         >
           <div
-            className="relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-lg border border-[#245282] bg-[#081B33] text-white"
+            className="relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-lg border border-[#0877C9]/45 bg-[#17343B] text-white"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Top Bar */}
-            <div className="flex items-center justify-between gap-4 border-b border-[#14375E] px-4 py-3 sm:px-6">
+            <div className="flex items-center justify-between gap-4 border-b border-[#2A4C58] px-4 py-3 sm:px-6">
               <div className="min-w-0">
                 <p className="truncate text-sm font-bold text-white">{activePhoto.caption}</p>
-                <p className="font-[family-name:var(--font-mono)] text-xs text-[#9DB2CC] tabular-nums">
+                <p className="font-[family-name:var(--font-mono)] text-xs text-[#8FC9F5] tabular-nums">
                   {projectTitle} &middot; {activeIndex + 1} of {photos.length}
                 </p>
               </div>
@@ -121,14 +121,14 @@ export function ProjectMediaGallery({
                 type="button"
                 onClick={() => setActiveIndex(null)}
                 aria-label="Close enlarged photograph"
-                className="inline-flex min-h-[40px] min-w-[40px] shrink-0 items-center justify-center rounded-md border border-[#2C5582] bg-[#0D345E] text-white transition-colors hover:border-white hover:bg-[#14375E]"
+                className="inline-flex min-h-[40px] min-w-[40px] shrink-0 items-center justify-center rounded-md border border-[#35BDB0]/50 bg-[#075A96] text-white transition-colors hover:border-white hover:bg-[#05487A]"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
 
             {/* Image Stage */}
-            <div className="relative flex flex-1 items-center justify-center overflow-hidden bg-[#040F1E] p-3 sm:p-6">
+            <div className="relative flex flex-1 items-center justify-center overflow-hidden bg-[#0F252A] p-3 sm:p-6">
               <img
                 src={activePhoto.src}
                 alt={activePhoto.alt}
@@ -141,7 +141,7 @@ export function ProjectMediaGallery({
                     type="button"
                     onClick={showPrevious}
                     aria-label="Previous photograph"
-                    className="absolute left-2 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-[#2C5582] bg-[#081B33]/85 text-white transition-colors hover:bg-[#0D345E] sm:left-4"
+                    className="absolute left-2 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-[#35BDB0]/50 bg-[#17343B]/85 text-white transition-colors hover:bg-[#075A96] sm:left-4"
                   >
                     <ChevronLeft className="h-5 w-5" aria-hidden="true" />
                   </button>
@@ -149,7 +149,7 @@ export function ProjectMediaGallery({
                     type="button"
                     onClick={showNext}
                     aria-label="Next photograph"
-                    className="absolute right-2 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-[#2C5582] bg-[#081B33]/85 text-white transition-colors hover:bg-[#0D345E] sm:right-4"
+                    className="absolute right-2 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-[#35BDB0]/50 bg-[#17343B]/85 text-white transition-colors hover:bg-[#075A96] sm:right-4"
                   >
                     <ChevronRight className="h-5 w-5" aria-hidden="true" />
                   </button>
@@ -158,7 +158,7 @@ export function ProjectMediaGallery({
             </div>
 
             {/* Thumbnail Strip */}
-            <div className="flex items-center justify-center gap-2 border-t border-[#14375E] bg-[#081B33] px-4 py-3">
+            <div className="flex items-center justify-center gap-2 border-t border-[#2A4C58] bg-[#17343B] px-4 py-3">
               {photos.map((thumb, idx) => (
                 <button
                   key={thumb.id}
@@ -168,8 +168,8 @@ export function ProjectMediaGallery({
                   aria-current={idx === activeIndex ? 'true' : undefined}
                   className={`h-12 w-16 overflow-hidden rounded border transition-opacity ${
                     idx === activeIndex
-                      ? 'border-[#C81E3A] opacity-100 ring-1 ring-[#C81E3A]'
-                      : 'border-[#245282] opacity-60 hover:opacity-100'
+                      ? 'border-[#FFC857] opacity-100 ring-1 ring-[#FFC857]'
+                      : 'border-[#2A4C58] opacity-60 hover:opacity-100'
                   }`}
                 >
                   <img

@@ -280,54 +280,54 @@ export function EnquiryForm() {
     return (
       <div
         id="enquiry-form"
-        className="rounded-lg border border-[#CBD6E4] bg-white p-6 sm:p-8"
+        className="rounded-lg border border-[#B9D2EA] border-t-4 border-t-[#0877C9] bg-white p-6 sm:p-8"
         role="status"
         aria-live="polite"
       >
         <div className="flex items-start gap-3">
-          <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-[#0D345E]" aria-hidden="true" />
+          <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-[#0877C9]" aria-hidden="true" />
           <div>
-            <p className="text-xs font-medium text-[#47586E]">Enquiry Recorded</p>
-            <h3 className="mt-1 text-xl font-bold text-[#081B33]">
+            <p className="text-xs font-semibold text-[#0877C9]">Enquiry Recorded</p>
+            <h3 className="mt-1 text-xl font-bold text-[#17343B]">
               Service Request Received
             </h3>
-            <p className="mt-2 text-sm leading-relaxed text-[#47586E]">
+            <p className="mt-2 text-sm leading-relaxed text-[#3D5760]">
               Your enquiry has been logged by our service desk. Keep your reference number for follow-up correspondence or send it directly via WhatsApp.
             </p>
           </div>
         </div>
 
-        <dl className="mt-6 grid grid-cols-1 gap-4 rounded-md border border-[#E2E9F2] bg-[#F4F7FB] p-4 sm:grid-cols-2">
+        <dl className="mt-6 grid grid-cols-1 gap-4 rounded-md border border-[#D6E5F3] bg-[#F4F9FF] p-4 sm:grid-cols-2">
           <div>
-            <dt className="text-xs font-medium text-[#47586E]">Reference Number</dt>
-            <dd className="mt-1 font-[family-name:var(--font-mono)] text-sm font-semibold tabular-nums text-[#081B33]">
+            <dt className="text-xs font-medium text-[#3D5760]">Reference Number</dt>
+            <dd className="mt-1 font-[family-name:var(--font-mono)] text-sm font-semibold tabular-nums text-[#0877C9]">
               {submitted.referenceId}
             </dd>
           </div>
           <div>
-            <dt className="text-xs font-medium text-[#47586E]">Service Category</dt>
-            <dd className="mt-1 text-sm font-medium text-[#081B33]">
+            <dt className="text-xs font-medium text-[#3D5760]">Service Category</dt>
+            <dd className="mt-1 text-sm font-medium text-[#17343B]">
               {submitted.summary.serviceRequired}
             </dd>
           </div>
           <div>
-            <dt className="text-xs font-medium text-[#47586E]">Customer &amp; Company</dt>
-            <dd className="mt-1 text-sm text-[#162336]">
+            <dt className="text-xs font-medium text-[#3D5760]">Customer &amp; Company</dt>
+            <dd className="mt-1 text-sm text-[#17343B]">
               {submitted.summary.customerName} &middot; {submitted.summary.companyName}
             </dd>
           </div>
           <div>
-            <dt className="text-xs font-medium text-[#47586E]">Equipment</dt>
-            <dd className="mt-1 text-sm text-[#162336]">
+            <dt className="text-xs font-medium text-[#3D5760]">Equipment</dt>
+            <dd className="mt-1 text-sm text-[#17343B]">
               {submitted.summary.compressorBrand} &middot; {submitted.summary.compressorModel}
             </dd>
           </div>
           {submitted.summary.attachmentCount > 0 && (
             <div className="sm:col-span-2">
-              <dt className="text-xs font-medium text-[#47586E]">
+              <dt className="text-xs font-medium text-[#3D5760]">
                 Transmitted Images ({submitted.summary.attachmentCount})
               </dt>
-              <dd className="mt-1 text-xs text-[#162336]">
+              <dd className="mt-1 text-xs text-[#17343B]">
                 {submitted.summary.attachments.map((att) => att.originalName).join(', ')}
               </dd>
             </div>
@@ -339,7 +339,7 @@ export function EnquiryForm() {
             href={`https://wa.me/${config.contact.whatsappDigits}?text=${encodeURIComponent(formattedSummaryText)}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[#0D345E] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#081B33]"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-[#B9D2EA] bg-white px-4 py-2 text-sm font-semibold text-[#17343B] transition-colors hover:border-[#25D366] hover:bg-[#F4F9FF]"
           >
             <WhatsAppIcon className="h-5 w-5" />
             <span>Send Reference via WhatsApp</span>
@@ -355,7 +355,7 @@ export function EnquiryForm() {
                 // Ignore clipboard denial
               }
             }}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-[#CBD6E4] bg-white px-4 py-2 text-sm font-medium text-[#081B33] transition-colors hover:bg-[#F4F7FB]"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[#FFC857] px-4 py-2 text-sm font-semibold text-[#17343B] transition-colors hover:bg-[#EBB23E] active:bg-[#D99E2B]"
           >
             <Copy className="h-4 w-4" aria-hidden="true" />
             <span>{copiedSummary ? 'Summary Copied' : 'Copy Enquiry Summary'}</span>
@@ -363,7 +363,7 @@ export function EnquiryForm() {
           <button
             type="button"
             onClick={handleResetForm}
-            className="inline-flex min-h-[44px] items-center rounded-md px-3 py-2 text-sm font-medium text-[#47586E] transition-colors hover:text-[#081B33]"
+            className="inline-flex min-h-[44px] items-center rounded-md px-3 py-2 text-sm font-medium text-[#0877C9] transition-colors hover:text-[#075A96]"
           >
             Submit Another Enquiry
           </button>
@@ -377,11 +377,11 @@ export function EnquiryForm() {
       id="enquiry-form"
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-lg border border-[#CBD6E4] bg-white p-6 sm:p-8"
+      className="rounded-lg border border-[#B9D2EA] border-t-4 border-t-[#0877C9] bg-white p-6 sm:p-8"
     >
-      <div className="border-b border-[#E2E9F2] pb-5">
-        <h3 className="text-xl font-bold text-[#081B33]">Technical Service &amp; Quotation Enquiry</h3>
-        <p className="mt-1.5 text-sm text-[#47586E]">
+      <div className="border-b border-[#D6E5F3] pb-5">
+        <h3 className="text-xl font-bold text-[#0877C9]">Technical Service &amp; Quotation Enquiry</h3>
+        <p className="mt-1.5 text-sm text-[#3D5760]">
           Provide your compressor details and operating symptoms so we can prepare a technical assessment or quotation.
         </p>
       </div>
@@ -389,7 +389,7 @@ export function EnquiryForm() {
       {formError && (
         <div
           role="alert"
-          className="mt-5 flex items-start gap-2.5 rounded-md border border-[#C81E3A]/35 bg-[#C81E3A]/5 p-3.5 text-sm text-[#A5162E]"
+          className="mt-5 flex items-start gap-2.5 rounded-md border border-[#B91C1C]/35 bg-[#B91C1C]/5 p-3.5 text-sm text-[#991B1B]"
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           <span>{formError}</span>
@@ -398,8 +398,8 @@ export function EnquiryForm() {
 
       <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div>
-          <label htmlFor="enquiry-customer-name" className="block text-sm font-medium text-[#081B33]">
-            Customer Name <span className="text-[#C81E3A]">*</span>
+          <label htmlFor="enquiry-customer-name" className="block text-sm font-medium text-[#17343B]">
+            Customer Name <span className="text-[#B91C1C]">*</span>
           </label>
           <input
             id="enquiry-customer-name"
@@ -409,16 +409,16 @@ export function EnquiryForm() {
             value={customerName}
             onChange={(e) => setCustomerName(e.target.value)}
             placeholder="Full name"
-            className="mt-1.5 min-h-[44px] w-full rounded-md border border-[#CBD6E4] bg-white px-3.5 py-2 text-sm text-[#162336] placeholder:text-[#7A8CA3] focus:border-[#0D345E] focus:outline-2 focus:outline-offset-0 focus:outline-[#0D345E]/20"
+            className="mt-1.5 min-h-[44px] w-full rounded-md border border-[#B9D2EA] bg-white px-3.5 py-2 text-sm text-[#17343B] placeholder:text-[#5A747E] focus:border-[#0877C9] focus:outline-2 focus:outline-offset-0 focus:outline-[#0877C9]/20"
           />
           {fieldErrors.customerName && (
-            <p className="mt-1 text-xs text-[#C81E3A]">{fieldErrors.customerName}</p>
+            <p className="mt-1 text-xs text-[#B91C1C]">{fieldErrors.customerName}</p>
           )}
         </div>
 
         <div>
-          <label htmlFor="enquiry-company-name" className="block text-sm font-medium text-[#081B33]">
-            Company Name <span className="text-[#C81E3A]">*</span>
+          <label htmlFor="enquiry-company-name" className="block text-sm font-medium text-[#17343B]">
+            Company Name <span className="text-[#B91C1C]">*</span>
           </label>
           <input
             id="enquiry-company-name"
@@ -428,16 +428,16 @@ export function EnquiryForm() {
             value={companyName}
             onChange={(e) => setCompanyName(e.target.value)}
             placeholder="Company or plant name"
-            className="mt-1.5 min-h-[44px] w-full rounded-md border border-[#CBD6E4] bg-white px-3.5 py-2 text-sm text-[#162336] placeholder:text-[#7A8CA3] focus:border-[#0D345E] focus:outline-2 focus:outline-offset-0 focus:outline-[#0D345E]/20"
+            className="mt-1.5 min-h-[44px] w-full rounded-md border border-[#B9D2EA] bg-white px-3.5 py-2 text-sm text-[#17343B] placeholder:text-[#5A747E] focus:border-[#0877C9] focus:outline-2 focus:outline-offset-0 focus:outline-[#0877C9]/20"
           />
           {fieldErrors.companyName && (
-            <p className="mt-1 text-xs text-[#C81E3A]">{fieldErrors.companyName}</p>
+            <p className="mt-1 text-xs text-[#B91C1C]">{fieldErrors.companyName}</p>
           )}
         </div>
 
         <div>
-          <label htmlFor="enquiry-telephone" className="block text-sm font-medium text-[#081B33]">
-            Telephone Number <span className="text-[#C81E3A]">*</span>
+          <label htmlFor="enquiry-telephone" className="block text-sm font-medium text-[#17343B]">
+            Telephone Number <span className="text-[#B91C1C]">*</span>
           </label>
           <input
             id="enquiry-telephone"
@@ -448,16 +448,16 @@ export function EnquiryForm() {
             value={telephone}
             onChange={(e) => setTelephone(e.target.value)}
             placeholder="+263 7X XXX XXXX"
-            className="mt-1.5 min-h-[44px] w-full rounded-md border border-[#CBD6E4] bg-white px-3.5 py-2 text-sm text-[#162336] placeholder:text-[#7A8CA3] focus:border-[#0D345E] focus:outline-2 focus:outline-offset-0 focus:outline-[#0D345E]/20"
+            className="mt-1.5 min-h-[44px] w-full rounded-md border border-[#B9D2EA] bg-white px-3.5 py-2 text-sm text-[#17343B] placeholder:text-[#5A747E] focus:border-[#0877C9] focus:outline-2 focus:outline-offset-0 focus:outline-[#0877C9]/20"
           />
           {fieldErrors.telephone && (
-            <p className="mt-1 text-xs text-[#C81E3A]">{fieldErrors.telephone}</p>
+            <p className="mt-1 text-xs text-[#B91C1C]">{fieldErrors.telephone}</p>
           )}
         </div>
 
         <div>
-          <label htmlFor="enquiry-email" className="block text-sm font-medium text-[#081B33]">
-            Email Address <span className="text-[#C81E3A]">*</span>
+          <label htmlFor="enquiry-email" className="block text-sm font-medium text-[#17343B]">
+            Email Address <span className="text-[#B91C1C]">*</span>
           </label>
           <input
             id="enquiry-email"
@@ -467,15 +467,15 @@ export function EnquiryForm() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="name@company.com"
-            className="mt-1.5 min-h-[44px] w-full rounded-md border border-[#CBD6E4] bg-white px-3.5 py-2 text-sm text-[#162336] placeholder:text-[#7A8CA3] focus:border-[#0D345E] focus:outline-2 focus:outline-offset-0 focus:outline-[#0D345E]/20"
+            className="mt-1.5 min-h-[44px] w-full rounded-md border border-[#B9D2EA] bg-white px-3.5 py-2 text-sm text-[#17343B] placeholder:text-[#5A747E] focus:border-[#0877C9] focus:outline-2 focus:outline-offset-0 focus:outline-[#0877C9]/20"
           />
           {fieldErrors.email && (
-            <p className="mt-1 text-xs text-[#C81E3A]">{fieldErrors.email}</p>
+            <p className="mt-1 text-xs text-[#B91C1C]">{fieldErrors.email}</p>
           )}
         </div>
 
         <div>
-          <label htmlFor="enquiry-brand" className="block text-sm font-medium text-[#081B33]">
+          <label htmlFor="enquiry-brand" className="block text-sm font-medium text-[#17343B]">
             Compressor Brand
           </label>
           <input
@@ -486,7 +486,7 @@ export function EnquiryForm() {
             value={compressorBrand}
             onChange={(e) => setCompressorBrand(e.target.value)}
             placeholder="e.g. Kaishan, Kaitain, Ingersoll Rand, CompAir, Atlas Copco"
-            className="mt-1.5 min-h-[44px] w-full rounded-md border border-[#CBD6E4] bg-white px-3.5 py-2 text-sm text-[#162336] placeholder:text-[#7A8CA3] focus:border-[#0D345E] focus:outline-2 focus:outline-offset-0 focus:outline-[#0D345E]/20"
+            className="mt-1.5 min-h-[44px] w-full rounded-md border border-[#B9D2EA] bg-white px-3.5 py-2 text-sm text-[#17343B] placeholder:text-[#5A747E] focus:border-[#0877C9] focus:outline-2 focus:outline-offset-0 focus:outline-[#0877C9]/20"
           />
           <datalist id="compressor-brands-list">
             {config.brandsServiced.map((brand) => (
@@ -496,7 +496,7 @@ export function EnquiryForm() {
         </div>
 
         <div>
-          <label htmlFor="enquiry-model" className="block text-sm font-medium text-[#081B33]">
+          <label htmlFor="enquiry-model" className="block text-sm font-medium text-[#17343B]">
             Compressor Model
           </label>
           <input
@@ -506,20 +506,20 @@ export function EnquiryForm() {
             value={compressorModel}
             onChange={(e) => setCompressorModel(e.target.value)}
             placeholder="Model / kW rating"
-            className="mt-1.5 min-h-[44px] w-full rounded-md border border-[#CBD6E4] bg-white px-3.5 py-2 text-sm text-[#162336] placeholder:text-[#7A8CA3] focus:border-[#0D345E] focus:outline-2 focus:outline-offset-0 focus:outline-[#0D345E]/20"
+            className="mt-1.5 min-h-[44px] w-full rounded-md border border-[#B9D2EA] bg-white px-3.5 py-2 text-sm text-[#17343B] placeholder:text-[#5A747E] focus:border-[#0877C9] focus:outline-2 focus:outline-offset-0 focus:outline-[#0877C9]/20"
           />
         </div>
 
         <div className="sm:col-span-2">
-          <label htmlFor="enquiry-service" className="block text-sm font-medium text-[#081B33]">
-            Service Required <span className="text-[#C81E3A]">*</span>
+          <label htmlFor="enquiry-service" className="block text-sm font-medium text-[#17343B]">
+            Service Required <span className="text-[#B91C1C]">*</span>
           </label>
           <select
             id="enquiry-service"
             name="serviceRequired"
             value={serviceRequired}
             onChange={(e) => setServiceRequired(e.target.value)}
-            className="mt-1.5 min-h-[44px] w-full rounded-md border border-[#CBD6E4] bg-white px-3.5 py-2 text-sm text-[#162336] focus:border-[#0D345E] focus:outline-2 focus:outline-offset-0 focus:outline-[#0D345E]/20"
+            className="mt-1.5 min-h-[44px] w-full rounded-md border border-[#B9D2EA] bg-white px-3.5 py-2 text-sm text-[#17343B] focus:border-[#0877C9] focus:outline-2 focus:outline-offset-0 focus:outline-[#0877C9]/20"
           >
             {SERVICE_OPTIONS.map((option) => (
               <option key={option} value={option}>
@@ -528,13 +528,13 @@ export function EnquiryForm() {
             ))}
           </select>
           {fieldErrors.serviceRequired && (
-            <p className="mt-1 text-xs text-[#C81E3A]">{fieldErrors.serviceRequired}</p>
+            <p className="mt-1 text-xs text-[#B91C1C]">{fieldErrors.serviceRequired}</p>
           )}
         </div>
 
         <div className="sm:col-span-2">
-          <label htmlFor="enquiry-description" className="block text-sm font-medium text-[#081B33]">
-            Description of the Problem or Service Scope <span className="text-[#C81E3A]">*</span>
+          <label htmlFor="enquiry-description" className="block text-sm font-medium text-[#17343B]">
+            Description of the Problem or Service Scope <span className="text-[#B91C1C]">*</span>
           </label>
           <textarea
             id="enquiry-description"
@@ -544,22 +544,22 @@ export function EnquiryForm() {
             value={problemDescription}
             onChange={(e) => setProblemDescription(e.target.value)}
             placeholder="Include operating hours, fault symptoms, high temperature trips, oil carry-over, or servicing request details..."
-            className="mt-1.5 w-full rounded-md border border-[#CBD6E4] bg-white px-3.5 py-2.5 text-sm text-[#162336] placeholder:text-[#7A8CA3] focus:border-[#0D345E] focus:outline-2 focus:outline-offset-0 focus:outline-[#0D345E]/20"
+            className="mt-1.5 w-full rounded-md border border-[#B9D2EA] bg-white px-3.5 py-2.5 text-sm text-[#17343B] placeholder:text-[#5A747E] focus:border-[#0877C9] focus:outline-2 focus:outline-offset-0 focus:outline-[#0877C9]/20"
           />
           {fieldErrors.problemDescription && (
-            <p className="mt-1 text-xs text-[#C81E3A]">{fieldErrors.problemDescription}</p>
+            <p className="mt-1 text-xs text-[#B91C1C]">{fieldErrors.problemDescription}</p>
           )}
         </div>
 
         {/* Attach Compressor Images */}
         <div className="sm:col-span-2">
           <div className="flex items-baseline justify-between gap-2">
-            <label htmlFor="enquiry-images" className="block text-sm font-medium text-[#081B33]">
+            <label htmlFor="enquiry-images" className="block text-sm font-medium text-[#17343B]">
               Attach Compressor Images
             </label>
-            <span className="text-xs text-[#47586E]">Optional</span>
+            <span className="text-xs text-[#3D5760]">Optional</span>
           </div>
-          <p className="mt-1 text-xs leading-relaxed text-[#47586E]">
+          <p className="mt-1 text-xs leading-relaxed text-[#3D5760]">
             Upload photographs of your compressor, equipment nameplate, damaged components or the problem requiring attention.
           </p>
 
@@ -578,8 +578,8 @@ export function EnquiryForm() {
             }}
             className={`mt-2.5 rounded-md border border-dashed p-4 transition-colors ${
               isDragging
-                ? 'border-[#0D345E] bg-[#F4F7FB]'
-                : 'border-[#CBD6E4] bg-[#F4F7FB]/50'
+                ? 'border-[#0877C9] bg-[#E8F3FC]'
+                : 'border-[#B9D2EA] bg-[#F4F9FF]'
             }`}
           >
             <input
@@ -602,12 +602,12 @@ export function EnquiryForm() {
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="inline-flex min-h-[42px] shrink-0 items-center gap-2 rounded-md border border-[#0D345E] bg-white px-4 py-2 text-sm font-semibold text-[#0D345E] transition-colors hover:bg-[#0D345E] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0D345E]"
+                className="inline-flex min-h-[42px] shrink-0 items-center gap-2 rounded-md border border-[#0877C9] bg-white px-4 py-2 text-sm font-semibold text-[#0877C9] transition-colors hover:bg-[#075A96] hover:border-[#075A96] hover:text-white active:bg-[#043A62] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0877C9]"
               >
                 <Paperclip className="h-4 w-4" aria-hidden="true" />
                 <span>Select Compressor Images</span>
               </button>
-              <span className="text-xs text-[#47586E]">
+              <span className="text-xs text-[#3D5760]">
                 JPG, JPEG, PNG or WEBP &middot; Max 5 MB per image &middot; Up to {MAX_IMAGES} images
               </span>
             </div>
@@ -617,9 +617,9 @@ export function EnquiryForm() {
                 {attachedImages.map((item) => (
                   <li
                     key={item.id}
-                    className="relative overflow-hidden rounded-md border border-[#CBD6E4] bg-white"
+                    className="relative overflow-hidden rounded-md border border-[#B9D2EA] bg-white"
                   >
-                    <div className="aspect-[4/3] w-full bg-[#081B33]">
+                    <div className="aspect-[4/3] w-full bg-[#17343B]">
                       <img
                         src={item.previewUrl}
                         alt={`Preview of ${item.file.name}`}
@@ -630,15 +630,15 @@ export function EnquiryForm() {
                       type="button"
                       onClick={() => handleRemoveImage(item.id)}
                       aria-label={`Remove ${item.file.name}`}
-                      className="absolute top-1.5 right-1.5 inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#081B33]/85 text-white transition-colors hover:bg-[#C81E3A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                      className="absolute top-1.5 right-1.5 inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#17343B]/90 text-white transition-colors hover:bg-[#075A96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                     >
                       <X className="h-4 w-4" aria-hidden="true" />
                     </button>
                     <div className="px-2.5 py-2">
-                      <p className="truncate text-xs font-medium text-[#081B33]" title={item.file.name}>
+                      <p className="truncate text-xs font-medium text-[#17343B]" title={item.file.name}>
                         {item.file.name}
                       </p>
-                      <p className="font-[family-name:var(--font-mono)] text-[11px] tabular-nums text-[#47586E]">
+                      <p className="font-[family-name:var(--font-mono)] text-[11px] tabular-nums text-[#3D5760]">
                         {formatBytes(item.file.size)}
                       </p>
                     </div>
@@ -649,7 +649,7 @@ export function EnquiryForm() {
           </div>
 
           {imageError && (
-            <p role="alert" className="mt-1.5 text-xs text-[#C81E3A]">
+            <p role="alert" className="mt-1.5 text-xs text-[#B91C1C]">
               {imageError}
             </p>
           )}
@@ -657,13 +657,13 @@ export function EnquiryForm() {
       </div>
 
       <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-xs text-[#47586E]">
+        <p className="text-xs text-[#3D5760]">
           Direct enquiries and attached images are logged to our service desk queue with a confirmation reference.
         </p>
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-md bg-[#C81E3A] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#A5162E] disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-md bg-[#075A96] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#05487A] active:bg-[#043A62] disabled:cursor-not-allowed disabled:opacity-60"
         >
           <Send className="h-4 w-4" aria-hidden="true" />
           <span>{submitting ? 'Submitting Enquiry...' : 'Submit Service Enquiry'}</span>

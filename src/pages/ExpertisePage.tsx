@@ -12,17 +12,17 @@ export function ExpertisePage() {
   return (
     <div>
       {/* Banner */}
-      <section className="bg-[#081B33] py-14 text-white lg:py-16">
+      <section className="border-b border-[#D6E5F3] bg-[#F4F9FF] py-14 lg:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            <p className="text-xs font-semibold text-[#CBD6E4]">
+            <p className="text-xs font-semibold text-[#0877C9]">
               {config.company.legalName} &middot; Technical Expertise
             </p>
-            <div className="mt-3 h-0.5 w-14 bg-[#C81E3A]" aria-hidden="true" />
-            <h1 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-5xl">
+            <div className="mt-3 h-1 w-14 bg-[#FFC857]" aria-hidden="true" />
+            <h1 className="mt-4 text-3xl font-bold tracking-tight text-[#17343B] sm:text-5xl">
               Rotary Screw Compressor Expertise &amp; Credentials
             </h1>
-            <p className="mt-4 text-base leading-relaxed text-[#CBD6E4]">
+            <p className="mt-4 text-base leading-relaxed text-[#3D5760]">
               Practical engineering expertise across rotary screw compressor installation and commissioning, preventative maintenance, fault diagnosis, component repair and replacement, complete overhauls, and compressed-air system design. {config.contact.serviceCoverage}
             </p>
           </div>
@@ -30,32 +30,32 @@ export function ExpertisePage() {
       </section>
 
       {/* Mechanical Visual Split */}
-      <section className="border-b border-[#E2E9F2] bg-white py-14">
+      <section className="border-b border-[#D6E5F3] bg-white py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            <div className="overflow-hidden rounded-lg border border-[#CBD6E4]">
+            <div className="overflow-hidden rounded-lg border border-[#B9D2EA]">
               <IndustrialImage
                 src={IMAGES.screwRotor}
                 alt="Precision CNC-machined helical male and female rotary screw compressor rotors"
                 aspectClass="aspect-[4/3]"
               />
-              <div className="border-t border-[#E2E9F2] bg-[#F4F7FB] px-5 py-3.5">
-                <p className="text-sm font-bold text-[#081B33]">Screw Element &amp; Complete Overhauls</p>
-                <p className="mt-0.5 text-xs text-[#47586E]">
+              <div className="border-t border-[#D6E5F3] bg-[#F4F9FF] px-5 py-3.5">
+                <p className="text-sm font-bold text-[#0877C9]">Screw Element &amp; Complete Overhauls</p>
+                <p className="mt-0.5 text-xs text-[#3D5760]">
                   Dismantling, inspection, component replacement, precision reassembly, and testing.
                 </p>
               </div>
             </div>
 
-            <div className="overflow-hidden rounded-lg border border-[#CBD6E4]">
+            <div className="overflow-hidden rounded-lg border border-[#B9D2EA]">
               <IndustrialImage
                 src={IMAGES.diagnostics}
                 alt="Open rotary screw compressor service bay with calibrated pressure manifold gauge and precision torque wrench"
                 aspectClass="aspect-[4/3]"
               />
-              <div className="border-t border-[#E2E9F2] bg-[#F4F7FB] px-5 py-3.5">
-                <p className="text-sm font-bold text-[#081B33]">Commissioning, Diagnostics &amp; Component Repair</p>
-                <p className="mt-0.5 text-xs text-[#47586E]">
+              <div className="border-t border-[#D6E5F3] bg-[#F4F9FF] px-5 py-3.5">
+                <p className="text-sm font-bold text-[#0877C9]">Commissioning, Diagnostics &amp; Component Repair</p>
+                <p className="mt-0.5 text-xs text-[#3D5760]">
                   Operating pressures, voltage limits, temperature parameters, and sensor, valve, seal, bearing, and controller replacement.
                 </p>
               </div>
@@ -67,30 +67,30 @@ export function ExpertisePage() {
       <ConfirmedBrandsBand variant="tinted" showAction={false} />
 
       {/* Technical Expertise Sections */}
-      <section className="bg-[#F4F7FB] py-16">
+      <section className="bg-[#F4F9FF] py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="space-y-6">
             {config.expertiseSections.map((sec) => (
               <article
                 key={sec.id}
-                className="rounded-lg border border-[#CBD6E4] bg-white p-6 sm:p-8"
+                className="rounded-lg border border-[#B9D2EA] border-t-2 border-t-[#35BDB0] bg-white p-6 sm:p-8"
               >
-                <div className="border-b border-[#E2E9F2] pb-4">
-                  <p className="font-[family-name:var(--font-mono)] text-xs font-semibold tabular-nums text-[#C81E3A]">
+                <div className="border-b border-[#D6E5F3] pb-4">
+                  <p className="font-[family-name:var(--font-mono)] text-xs font-semibold tabular-nums text-[#0877C9]">
                     {sec.number}
                   </p>
-                  <h2 className="mt-1 text-2xl font-bold text-[#081B33]">{sec.title}</h2>
-                  <p className="mt-1.5 text-sm text-[#47586E]">{sec.summary}</p>
+                  <h2 className="mt-1 text-2xl font-bold text-[#0877C9]">{sec.title}</h2>
+                  <p className="mt-1.5 text-sm text-[#3D5760]">{sec.summary}</p>
                 </div>
 
                 <ul className="mt-5 grid grid-cols-1 gap-3 md:grid-cols-2">
                   {sec.items.map((item) => (
                     <li
                       key={item}
-                      className="flex items-start gap-2.5 text-sm leading-relaxed text-[#162336]"
+                      className="flex items-start gap-2.5 text-sm leading-relaxed text-[#17343B]"
                     >
                       <Check
-                        className="mt-0.5 h-4 w-4 shrink-0 text-[#0D345E]"
+                        className="mt-0.5 h-4 w-4 shrink-0 text-[#0877C9]"
                         aria-hidden="true"
                       />
                       <span>{item}</span>
@@ -100,24 +100,24 @@ export function ExpertisePage() {
               </article>
             ))}
 
-            <article className="rounded-lg border border-[#CBD6E4] bg-white p-6 sm:p-8">
-              <div className="border-b border-[#E2E9F2] pb-4">
-                <p className="font-[family-name:var(--font-mono)] text-xs font-semibold tabular-nums text-[#C81E3A]">
+            <article className="rounded-lg border border-[#B9D2EA] border-t-2 border-t-[#FFC857] bg-white p-6 sm:p-8">
+              <div className="border-b border-[#D6E5F3] pb-4">
+                <p className="font-[family-name:var(--font-mono)] text-xs font-semibold tabular-nums text-[#0877C9]">
                   04
                 </p>
-                <h2 className="mt-1 text-2xl font-bold text-[#081B33]">
+                <h2 className="mt-1 text-2xl font-bold text-[#0877C9]">
                   {config.spareParts.title}
                 </h2>
-                <p className="mt-1.5 text-sm text-[#47586E]">{config.spareParts.summary}</p>
+                <p className="mt-1.5 text-sm text-[#3D5760]">{config.spareParts.summary}</p>
               </div>
               <ul className="mt-5 grid grid-cols-1 gap-3 md:grid-cols-2">
                 {config.spareParts.items.map((item) => (
                   <li
                     key={item}
-                    className="flex items-start gap-2.5 text-sm leading-relaxed text-[#162336]"
+                    className="flex items-start gap-2.5 text-sm leading-relaxed text-[#17343B]"
                   >
                     <Check
-                      className="mt-0.5 h-4 w-4 shrink-0 text-[#0D345E]"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-[#0877C9]"
                       aria-hidden="true"
                     />
                     <span>{item}</span>
@@ -127,12 +127,12 @@ export function ExpertisePage() {
             </article>
           </div>
 
-          <div className="mt-10 flex flex-col justify-between gap-4 rounded-lg border border-[#CBD6E4] bg-[#081B33] p-8 text-white sm:flex-row sm:items-center">
+          <div className="mt-10 flex flex-col justify-between gap-4 rounded-lg border border-[#B9D2EA] border-l-4 border-l-[#0877C9] bg-[#E8F3FC] p-8 sm:flex-row sm:items-center">
             <div>
-              <h2 className="text-xl font-bold text-white">
+              <h2 className="text-xl font-bold text-[#0877C9]">
                 Need Fault Diagnosis, Commissioning or Overhaul Support?
               </h2>
-              <p className="mt-1 text-sm text-[#CBD6E4]">
+              <p className="mt-1 text-sm text-[#3D5760]">
                 {config.contact.serviceCoverage} Submit your compressor details for technical assistance.
               </p>
             </div>
@@ -142,7 +142,7 @@ export function ExpertisePage() {
                 setPreselectedService('Compressor fault diagnosis');
                 navigate('/contact', 'enquiry-form');
               }}
-              className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-md bg-[#C81E3A] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#A5162E]"
+              className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-md bg-[#075A96] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#05487A] active:bg-[#043A62] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0877C9]"
             >
               <span>Request Technical Service</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />

@@ -10,6 +10,8 @@ import { WhatsAppFloatingButton } from './components/WhatsAppFloatingButton';
 import { RouterProvider, useRouter } from './context/RouterContext';
 import { SiteConfigProvider } from './context/SiteConfigContext';
 import { AboutPage } from './pages/AboutPage';
+import { BlogIndexPage } from './pages/BlogIndexPage';
+import { BlogPostPage } from './pages/BlogPostPage';
 import { ContactPage } from './pages/ContactPage';
 import { ExpertisePage } from './pages/ExpertisePage';
 import { HomePage } from './pages/HomePage';
@@ -32,6 +34,12 @@ function ActivePage() {
       return <IndustriesPage />;
     case '/expertise':
       return <ExpertisePage />;
+    case '/blog':
+      return <BlogIndexPage />;
+    case '/blog/industrial-air-compressor-maintenance-zimbabwe':
+    case '/blog/signs-industrial-air-compressor-needs-repair':
+    case '/blog/compressed-air-leaks-industrial-costs':
+      return <BlogPostPage />;
     case '/contact':
       return <ContactPage />;
     case '/service-desk':
@@ -47,10 +55,10 @@ export default function App() {
     <RouterProvider>
       <SiteConfigProvider>
         <SeoHead />
-        <div className="flex min-h-screen flex-col bg-white text-[#162336]">
+        <div className="flex min-h-screen flex-col bg-white text-[#17343B]">
           <a
             href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-[#081B33] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-[#075A96] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
           >
             Skip to main content
           </a>

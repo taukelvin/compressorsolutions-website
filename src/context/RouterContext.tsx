@@ -7,6 +7,10 @@ export type AppRoute =
   | '/projects'
   | '/industries'
   | '/expertise'
+  | '/blog'
+  | '/blog/industrial-air-compressor-maintenance-zimbabwe'
+  | '/blog/signs-industrial-air-compressor-needs-repair'
+  | '/blog/compressed-air-leaks-industrial-costs'
   | '/contact'
   | '/service-desk';
 
@@ -17,6 +21,10 @@ const VALID_ROUTES = new Set<AppRoute>([
   '/projects',
   '/industries',
   '/expertise',
+  '/blog',
+  '/blog/industrial-air-compressor-maintenance-zimbabwe',
+  '/blog/signs-industrial-air-compressor-needs-repair',
+  '/blog/compressed-air-leaks-industrial-costs',
   '/contact',
   '/service-desk',
 ]);

@@ -45,15 +45,15 @@ export function IndustrialImage({
       <div
         role="img"
         aria-label={alt}
-        className={`relative flex flex-col items-center justify-center overflow-hidden bg-[#E2E9F2] text-[#081B33] ${aspectClass} ${className}`}
+        className={`relative flex flex-col items-center justify-center overflow-hidden bg-[#E8F3FC] text-[#17343B] ${aspectClass} ${className}`}
       >
-        <span className="max-w-xs px-4 text-center text-xs font-medium text-[#47586E]">{alt}</span>
+        <span className="max-w-xs px-4 text-center text-xs font-medium text-[#3D5760]">{alt}</span>
       </div>
     );
   }
 
   return (
-    <div className={`relative overflow-hidden bg-[#E2E9F2] ${aspectClass} ${className}`}>
+    <div className={`relative overflow-hidden bg-[#E8F3FC] ${aspectClass} ${className}`}>
       <img
         key={effectiveSrc}
         src={effectiveSrc}
