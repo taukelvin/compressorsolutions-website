@@ -32,7 +32,12 @@ const ALLOWED_SERVICES = new Set([
   'General Quotation / Assessment',
 ]);
 
-const SITE_ROUTES = [
+const SITE_ROUTES: Array<{
+  path: string;
+  priority: string;
+  changefreq: string;
+  publishDate?: string;
+}> = [
   { path: '/', priority: '1.0', changefreq: 'weekly' },
   { path: '/services', priority: '0.9', changefreq: 'weekly' },
   { path: '/projects', priority: '0.85', changefreq: 'monthly' },
@@ -98,6 +103,24 @@ const SITE_ROUTES = [
     path: '/blog/industrial-screw-compressor-electrical-faults',
     priority: '0.85',
     changefreq: 'monthly',
+  },
+  {
+    path: '/blog/how-does-a-rotary-screw-air-compressor-work',
+    priority: '0.85',
+    changefreq: 'monthly',
+    publishDate: '2026-02-18',
+  },
+  {
+    path: '/blog/screw-compressor-oil-carryover-causes',
+    priority: '0.85',
+    changefreq: 'monthly',
+    publishDate: '2026-06-17',
+  },
+  {
+    path: '/blog/screw-compressor-loading-unloading-problems',
+    priority: '0.85',
+    changefreq: 'monthly',
+    publishDate: '2026-09-22',
   },
   { path: '/about', priority: '0.8', changefreq: 'monthly' },
   { path: '/contact', priority: '0.9', changefreq: 'monthly' },
@@ -660,7 +683,7 @@ async function startServer(): Promise<void> {
     const lastmod = new Date().toISOString().slice(0, 10);
     const urls = SITE_ROUTES.map(
       (route) =>
-        `  <url>\n    <loc>${baseUrl}${route.path}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <changefreq>${route.changefreq}</changefreq>\n    <priority>${route.priority}</priority>\n  </url>`,
+        `  <url>\n    <loc>${baseUrl}${route.path}</loc>\n    <lastmod>${route.publishDate ?? lastmod}</lastmod>\n    <changefreq>${route.changefreq}</changefreq>\n    <priority>${route.priority}</priority>\n  </url>`,
     ).join('\n');
 
     const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>`;

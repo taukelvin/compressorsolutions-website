@@ -48,6 +48,9 @@ function ActivePage() {
     case '/blog/rotary-screw-compressor-servicing-zimbabwe':
     case '/blog/rotary-screw-compressor-airend-problems':
     case '/blog/industrial-screw-compressor-electrical-faults':
+    case '/blog/how-does-a-rotary-screw-air-compressor-work':
+    case '/blog/screw-compressor-oil-carryover-causes':
+    case '/blog/screw-compressor-loading-unloading-problems':
       return <BlogPostPage />;
     case '/contact':
       return <ContactPage />;

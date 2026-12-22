@@ -4,9 +4,12 @@ import blogCompressorInstallationImg from '../assets/images/blog_compressor_inst
 import blogCompressorOverheatingImg from '../assets/images/blog_compressor_overheating_1797957001661.jpg';
 import blogCompressorRepairImg from '../assets/images/blog_compressor_repair_1797957002293.jpg';
 import blogCompressorSelectionImg from '../assets/images/blog_compressor_selection_1797957308466.jpg';
+import blogHowScrewWorksImg from '../assets/images/blog_how_screw_works_1797958907174.jpg';
 import blogIngersollCompairImg from '../assets/images/blog_ingersoll_compair_1797957659621.jpg';
 import blogKaishanKaitainImg from '../assets/images/blog_kaishan_kaitain_v2_1797957678491.jpg';
+import blogLoadingUnloadingImg from '../assets/images/blog_loading_unloading_1797958906375.jpg';
 import blogLowPressureImg from '../assets/images/blog_low_pressure_1797957002362.jpg';
+import blogOilCarryoverImg from '../assets/images/blog_oil_carryover_v2_1797958923288.jpg';
 import blogWaterCompressedAirImg from '../assets/images/blog_water_compressed_air_1797957307019.jpg';
 import { IMAGES } from './siteConfig';
 
@@ -57,7 +60,10 @@ export interface BlogPost {
     | '/blog/how-to-choose-industrial-air-compressor'
     | '/blog/rotary-screw-compressor-servicing-zimbabwe'
     | '/blog/rotary-screw-compressor-airend-problems'
-    | '/blog/industrial-screw-compressor-electrical-faults';
+    | '/blog/industrial-screw-compressor-electrical-faults'
+    | '/blog/how-does-a-rotary-screw-air-compressor-work'
+    | '/blog/screw-compressor-oil-carryover-causes'
+    | '/blog/screw-compressor-loading-unloading-problems';
   slug: string;
   category: string;
   breadcrumbLabel: string;
@@ -2519,6 +2525,722 @@ export const BLOG_POSTS: BlogPost[] = [
       'Control Systems',
       'Power Supply Checks',
       'Safe Troubleshooting',
+    ],
+    enquiryService: 'Compressor fault diagnosis',
+  },
+  {
+    route: '/blog/how-does-a-rotary-screw-air-compressor-work',
+    slug: 'how-does-a-rotary-screw-air-compressor-work',
+    category: 'Compressor Fundamentals',
+    breadcrumbLabel: 'How Rotary Screw Compressors Work',
+    title: 'How Does an Industrial Rotary Screw Air Compressor Work?',
+    seoTitle: 'How Does a Rotary Screw Air Compressor Work? | Industrial Compressor Guide',
+    metaDescription:
+      'Understand how an industrial rotary screw air compressor works, including its airend, rotors, oil system, separator and cooling components.',
+    primaryKeyword: 'How does a rotary screw air compressor work',
+    secondaryKeywords: [
+      'Rotary screw air compressor working principle',
+      'How does a screw compressor work',
+      'Industrial rotary screw compressor',
+      'Screw compressor working principle',
+      'Rotary screw compressor components',
+      'Air compressor airend',
+      'Oil-injected screw compressor',
+      'Industrial air compressor specialist Zimbabwe',
+      'Screw compressor servicing Bulawayo',
+    ],
+    excerpt:
+      'Understand how an industrial rotary screw air compressor works, from air intake and compression inside the airend through oil separation, cooling and downstream delivery.',
+    heroImage: blogHowScrewWorksImg,
+    heroImageAlt:
+      'Stationary enclosed industrial rotary screw air compressor in light grey and steel blue connected by steel discharge piping to a vertical air receiver tank inside an engineering workshop',
+    heroCaption:
+      'A conventional stationary oil-injected rotary screw air compressor installed with steel discharge piping, pressure gauge and vertical air receiver tank.',
+    showIntroHeading: false,
+    introParagraphs: [
+      'Industrial rotary screw air compressors are used in manufacturing plants, engineering workshops and production facilities where a dependable supply of compressed air is required.',
+      'Unlike a piston compressor, which compresses air through repeated piston strokes, a rotary screw compressor uses two rotating helical rotors to continuously trap and compress air.',
+      'Understanding how a rotary screw air compressor works helps equipment operators recognise the purpose of its major components and understand why proper servicing matters.',
+    ],
+    sections: [
+      {
+        id: 'what-is-a-rotary-screw-air-compressor',
+        heading: 'What Is a Rotary Screw Air Compressor?',
+        paragraphs: [
+          'A rotary screw air compressor is a positive-displacement machine.',
+          'Its main compression component is called the airend. Inside the airend are two precision-engineered helical rotors, commonly referred to as the male and female rotors.',
+          'As the rotors turn, air becomes trapped between the rotors and the airend housing. The trapped air moves along the rotors while the available volume decreases, increasing its pressure.',
+          'This process produces a continuous supply of compressed air during normal operation.',
+        ],
+      },
+      {
+        id: 'compression-process',
+        heading: 'How Does a Screw Compressor Work? The Compression Process',
+        paragraphs: [
+          'A typical oil-injected rotary screw compressor operates through several connected stages.',
+        ],
+        subSections: [
+          {
+            heading: '1. Air Intake and Filtration',
+            paragraphs: [
+              'The compressor draws atmospheric air through an intake system.',
+              'An air intake filter removes particles that could otherwise enter the compression chamber and contribute to wear or contamination.',
+              'The inlet valve controls the amount of air entering the compressor.',
+            ],
+          },
+          {
+            heading: '2. Compression Inside the Airend',
+            paragraphs: [
+              'The electric motor drives the airend through its drive arrangement.',
+              'Inside the airend, the male and female screw rotors rotate and trap air in the spaces between their helical profiles and the compressor housing.',
+              'As these trapped air pockets move towards the discharge end, their volume decreases.',
+              'This is how the screw compressor increases air pressure.',
+            ],
+          },
+          {
+            heading: '3. Why Does an Oil-Injected Screw Compressor Use Oil?',
+            paragraphs: [
+              'In an oil-injected rotary screw compressor, oil is introduced into the compression chamber.',
+              'The oil performs several important functions: it lubricates relevant moving components, helps seal internal clearances, removes heat generated during compression and helps reduce friction and wear.',
+              'The compressed air and oil leave the airend together as a mixture.',
+              'This arrangement is different from an oil-free rotary screw compressor, which uses a different compression and lubrication design.',
+            ],
+          },
+          {
+            heading: '4. Air and Oil Separation',
+            paragraphs: [
+              'After leaving the airend, the compressed air and oil mixture enters the separator vessel.',
+              'The separation process removes most of the oil from the compressed air.',
+              'The separator element then removes additional oil mist.',
+              'The recovered oil is returned to the lubrication circuit for continued use.',
+              'The condition of the separator system is important for maintaining the intended air quality and oil circulation.',
+            ],
+          },
+          {
+            heading: '5. Oil Cooling and Filtration',
+            paragraphs: [
+              'Oil becomes hot during compression.',
+              'The oil circuit directs it through the appropriate cooling arrangement and oil filter before returning it to the airend.',
+              'The cooling and filtration systems help maintain suitable lubrication conditions.',
+              'The exact arrangement varies according to compressor design.',
+            ],
+          },
+          {
+            heading: '6. Compressed Air Cooling',
+            paragraphs: [
+              'Compressed air leaves the separation system at an elevated temperature.',
+              'An aftercooler reduces the temperature of the compressed air.',
+              'As the air cools, some water vapour condenses into liquid moisture.',
+              'A moisture separation and drainage arrangement helps remove this condensate.',
+            ],
+          },
+          {
+            heading: '7. Compressed Air Delivery',
+            paragraphs: [
+              'After passing through the relevant outlet and control components, compressed air is delivered into the downstream compressed air system.',
+              'The air may then pass through additional dryers, filters, receivers and distribution pipework depending on the installation and required air quality.',
+            ],
+          },
+        ],
+      },
+      {
+        id: 'main-components',
+        heading: 'Main Rotary Screw Compressor Components and Their Functions',
+        subSections: [
+          {
+            heading: 'Airend',
+            paragraphs: [
+              'Contains the screw rotors and compression chamber. It is where the actual air compression takes place.',
+            ],
+          },
+          {
+            heading: 'Electric Motor',
+            paragraphs: ['Provides the power required to rotate the compressor airend.'],
+          },
+          {
+            heading: 'Air Intake Filter',
+            paragraphs: ['Removes airborne particles before air enters the compressor.'],
+          },
+          {
+            heading: 'Inlet Valve',
+            paragraphs: ['Controls the air entering the compression chamber.'],
+          },
+          {
+            heading: 'Oil Separator',
+            paragraphs: ['Separates oil from compressed air in oil-injected compressor designs.'],
+          },
+          {
+            heading: 'Oil Filter',
+            paragraphs: ['Removes contaminants from the circulating compressor oil.'],
+          },
+          {
+            heading: 'Oil Cooler',
+            paragraphs: ['Reduces oil temperature before the oil returns to the compression system.'],
+          },
+          {
+            heading: 'Aftercooler',
+            paragraphs: [
+              'Reduces compressed air temperature and assists with moisture removal.',
+            ],
+          },
+          {
+            heading: 'Minimum Pressure Valve',
+            paragraphs: [
+              'Maintains the required internal pressure in relevant oil-injected compressor arrangements and helps support oil circulation.',
+            ],
+          },
+          {
+            heading: 'Compressor Controller',
+            paragraphs: [
+              'Monitors and manages compressor operation, including relevant operating conditions and protective functions.',
+            ],
+          },
+        ],
+      },
+      {
+        id: 'screw-vs-piston',
+        heading: 'What Is the Difference Between a Screw Compressor and a Piston Compressor?',
+        paragraphs: [
+          'A rotary screw compressor uses rotating helical rotors to compress air continuously.',
+          'A piston compressor uses a moving piston inside a cylinder to compress air through repeated strokes.',
+          'Rotary screw compressors are commonly selected for industrial applications requiring sustained compressed air delivery.',
+          'The appropriate machine depends on airflow requirements, operating pressure, duty cycle and the application.',
+        ],
+      },
+      {
+        id: 'why-specialist-servicing',
+        heading: 'Why Does a Rotary Screw Compressor Need Specialist Servicing?',
+        paragraphs: [
+          'A screw compressor is made up of interconnected mechanical, electrical, lubrication, cooling and control systems.',
+          'A problem in one component can affect the operation of the wider machine.',
+          [
+            'Proper ',
+            {
+              text: 'screw compressor servicing',
+              href: '/services#screw-compressor-servicing',
+              route: '/services',
+              hash: 'screw-compressor-servicing',
+            },
+            ' and ',
+            {
+              text: 'compressor fault diagnosis',
+              href: '/services#compressor-fault-diagnosis',
+              route: '/services',
+              hash: 'compressor-fault-diagnosis',
+            },
+            ' should consider the actual compressor model, operating conditions and manufacturer requirements.',
+          ],
+          [
+            'Compress Sync Solutions specialises in industrial rotary screw compressors, including Kaishan, Kaitain, Ingersoll Rand, CompAir and Atlas Copco equipment. Explore our ',
+            {
+              text: 'rotary screw technical expertise',
+              href: '/expertise',
+              route: '/expertise',
+            },
+            ' for more detail.',
+          ],
+        ],
+      },
+      {
+        id: 'specialists-in-bulawayo',
+        heading: 'Industrial Rotary Screw Compressor Specialists in Bulawayo',
+        paragraphs: [
+          [
+            'Compress Sync Solutions provides industrial compressor servicing, ',
+            {
+              text: 'preventative maintenance',
+              href: '/services#preventative-maintenance',
+              route: '/services',
+              hash: 'preventative-maintenance',
+            },
+            ', troubleshooting, repairs and technical support in Bulawayo, Zimbabwe.',
+          ],
+          [
+            'For assistance with your industrial screw compressor, ',
+            {
+              text: 'contact our team',
+              href: '/contact#enquiry-form',
+              route: '/contact',
+              hash: 'enquiry-form',
+            },
+            '. We Keep You Pressurized!',
+          ],
+        ],
+      },
+    ],
+    relatedServices: [
+      {
+        label: 'Screw Compressor Servicing',
+        href: '/services#screw-compressor-servicing',
+        route: '/services',
+        hash: 'screw-compressor-servicing',
+        description: 'Structured servicing across intake, oil, separation, cooling and controls.',
+      },
+      {
+        label: 'Preventative Maintenance',
+        href: '/services#preventative-maintenance',
+        route: '/services',
+        hash: 'preventative-maintenance',
+        description: 'Scheduled maintenance supporting reliable continuous plant operation.',
+      },
+      {
+        label: 'Compressor Fault Diagnosis',
+        href: '/services#compressor-fault-diagnosis',
+        route: '/services',
+        hash: 'compressor-fault-diagnosis',
+        description: 'Systematic troubleshooting across Kaishan, Kaitain, Ingersoll Rand, CompAir and Atlas Copco.',
+      },
+    ],
+    publishedDate: '2026-02-18',
+    publishedLabel: '18 February 2026',
+    ctaHeading: 'Need specialist support for your rotary screw air compressor?',
+    ctaCopy:
+      'Speak with our Bulawayo team about servicing, preventative maintenance, troubleshooting or repairs for your industrial screw compressor.',
+    keyTopics: [
+      'Airend & Rotors',
+      'Oil-Injected Design',
+      'Oil Separation',
+      'Cooling & Delivery',
+      'Multi-Brand Specialists',
+    ],
+    enquiryService: 'Screw compressor servicing',
+  },
+  {
+    route: '/blog/screw-compressor-oil-carryover-causes',
+    slug: 'screw-compressor-oil-carryover-causes',
+    category: 'Oil & Separation',
+    breadcrumbLabel: 'Screw Compressor Oil Carryover',
+    title: 'Why Is Your Rotary Screw Compressor Carrying Oil Into the Air Lines?',
+    seoTitle: 'Screw Compressor Oil Carryover: Causes and Solutions | Zimbabwe',
+    metaDescription:
+      'Finding oil in your compressed air lines? Understand screw compressor oil carryover, possible separator problems and why accurate diagnosis matters.',
+    primaryKeyword: 'Screw compressor oil carryover',
+    secondaryKeywords: [
+      'Air compressor using too much oil',
+      'Compressor oil in air lines',
+      'Rotary screw compressor oil separator',
+      'Screw compressor separator element',
+      'Compressor oil consumption',
+      'Atlas Copco compressor oil carryover',
+      'Ingersoll Rand compressor oil problems',
+      'Kaishan screw compressor faults',
+      'Industrial compressor repair Zimbabwe',
+    ],
+    excerpt:
+      'Understand why oil carryover occurs in oil-injected rotary screw compressors, common separator and oil-return causes, and why replacing a separator alone may not fix recurring oil in air lines.',
+    heroImage: blogOilCarryoverImg,
+    heroImageAlt:
+      'Opened stationary industrial rotary screw air compressor inside an enclosed compressor room showing the vertical steel air-oil separator tank, spin-on oil filter, finned oil cooler, braided oil hoses and brass oil return tubing',
+    heroCaption:
+      'Inspecting the separator vessel, oil filter, cooler and oil return circuit helps pinpoint the true source of oil carryover.',
+    showIntroHeading: false,
+    introParagraphs: [
+      'Oil carryover is a problem that can affect oil-injected rotary screw air compressors.',
+      "When excessive oil passes through the compressor's separation system and enters the compressed air outlet, it can contaminate downstream pipework and connected equipment.",
+      'For industrial operators, identifying the cause of compressor oil carryover is important for protecting the compressed air system and maintaining the required air quality.',
+    ],
+    sections: [
+      {
+        id: 'what-is-oil-carryover',
+        heading: 'What Is Oil Carryover in a Screw Compressor?',
+        paragraphs: [
+          [
+            'In an oil-injected rotary screw compressor, oil is introduced into the airend to provide lubrication, sealing and cooling. If you would like an overview of that process, see our guide on ',
+            {
+              text: 'how an industrial rotary screw air compressor works',
+              href: '/blog/how-does-a-rotary-screw-air-compressor-work',
+              route: '/blog/how-does-a-rotary-screw-air-compressor-work',
+            },
+            '.',
+          ],
+          'The oil mixes with compressed air during the compression process.',
+          'The separation system is designed to remove this oil before the compressed air leaves the compressor.',
+          'Oil carryover occurs when more oil than intended remains in the compressed air leaving the separation system.',
+        ],
+      },
+      {
+        id: 'causes-of-oil-carryover',
+        heading: 'What Causes a Screw Compressor to Carry Oil?',
+        subSections: [
+          {
+            heading: '1. Faulty or Deteriorated Oil Separator Element',
+            paragraphs: [
+              'The separator element removes residual oil mist from compressed air.',
+              'A damaged, incorrectly installed or deteriorated separator element may contribute to excessive oil carryover.',
+            ],
+          },
+          {
+            heading: '2. Blocked or Restricted Oil Return Line',
+            paragraphs: [
+              'Some oil-injected compressor designs use an oil return or scavenge line to recover oil collected by the separator element.',
+              'A restriction or fault in this arrangement may interfere with normal oil recovery.',
+            ],
+          },
+          {
+            heading: '3. Incorrect Oil Level',
+            paragraphs: [
+              "An oil level outside the manufacturer's specified range can contribute to operating problems.",
+              'Oil levels must be checked using the correct procedure for the compressor model and operating condition.',
+            ],
+          },
+          {
+            heading: '4. Incorrect Compressor Oil',
+            paragraphs: [
+              'Industrial screw compressors require lubricants suitable for their design and operating conditions.',
+              "Using an unsuitable lubricant may affect the compressor's lubrication and separation performance.",
+              "Always follow the manufacturer's lubricant requirements.",
+            ],
+          },
+          {
+            heading: '5. Separator System Problems',
+            paragraphs: [
+              'Problems involving the separator vessel, internal components, seals or related connections may affect oil separation.',
+              'The actual source should be identified before components are replaced.',
+            ],
+          },
+          {
+            heading: '6. Operating Conditions and Pressure Problems',
+            paragraphs: [
+              'Abnormal operating conditions may affect the performance of the separation system.',
+              "The compressor's operating pressure, loading behaviour and other relevant conditions should be assessed during diagnosis.",
+            ],
+          },
+        ],
+      },
+      {
+        id: 'signs-of-oil-carryover',
+        heading: 'Signs That Your Compressor May Have an Oil Carryover Problem',
+        listHeading: 'Watch for:',
+        bullets: [
+          'Oil appearing in compressed air lines.',
+          'Excessive oil consumption.',
+          'Oil contamination in downstream equipment.',
+          'Oil accumulation in filters or moisture separators.',
+          "Unusual changes in the compressor's normal operation.",
+        ],
+        closingParagraphs: [
+          'These symptoms do not automatically prove that the separator element is faulty.',
+          'A proper diagnosis should identify the actual source.',
+        ],
+      },
+      {
+        id: 'why-separator-replacement-may-not-solve',
+        heading: 'Why Replacing the Separator Element May Not Solve the Problem',
+        paragraphs: [
+          'Replacing the separator element without investigating the wider system may fail to resolve recurring oil carryover.',
+          [
+            'The oil return arrangement, oil level, lubricant condition and other relevant components should also be assessed through proper ',
+            {
+              text: 'compressor fault diagnosis',
+              href: '/services#compressor-fault-diagnosis',
+              route: '/services',
+              hash: 'compressor-fault-diagnosis',
+            },
+            ' before ordering ',
+            {
+              text: 'spare parts and consumables',
+              href: '/services#spare-parts-consumables',
+              route: '/services',
+              hash: 'spare-parts-consumables',
+            },
+            '.',
+          ],
+          "The correct repair procedure depends on the compressor design and manufacturer's specifications.",
+        ],
+      },
+      {
+        id: 'oil-carryover-across-brands',
+        heading: 'Screw Compressor Oil Carryover Across Different Brands',
+        paragraphs: [
+          'Compress Sync Solutions specialises in industrial rotary screw compressors, including:',
+        ],
+        bullets: ['Kaishan', 'Kaitain', 'Ingersoll Rand', 'CompAir', 'Atlas Copco'],
+        closingParagraphs: [
+          'Separator arrangements, oil circuits and service requirements vary by compressor model.',
+          'Correct equipment identification is essential before carrying out repairs or replacing components.',
+        ],
+      },
+      {
+        id: 'repairs-in-bulawayo',
+        heading: 'Industrial Screw Compressor Repairs in Bulawayo',
+        paragraphs: [
+          'If your rotary screw compressor is carrying oil into the compressed air system, arrange a professional assessment.',
+          [
+            'Compress Sync Solutions provides industrial compressor troubleshooting, servicing, maintenance and ',
+            {
+              text: 'compressor breakdown repairs',
+              href: '/services#compressor-breakdown-repairs',
+              route: '/services',
+              hash: 'compressor-breakdown-repairs',
+            },
+            ' in Bulawayo, Zimbabwe. ',
+            {
+              text: 'Contact our team',
+              href: '/contact#enquiry-form',
+              route: '/contact',
+              hash: 'enquiry-form',
+            },
+            ' to discuss your compressor. We Keep You Pressurized!',
+          ],
+        ],
+      },
+    ],
+    relatedServices: [
+      {
+        label: 'Compressor Fault Diagnosis',
+        href: '/services#compressor-fault-diagnosis',
+        route: '/services',
+        hash: 'compressor-fault-diagnosis',
+        description: 'Accurate root-cause assessment for oil carryover and separation faults.',
+      },
+      {
+        label: 'Spare Parts & Consumables',
+        href: '/services#spare-parts-consumables',
+        route: '/services',
+        hash: 'spare-parts-consumables',
+        description: 'Separator elements, oil filters, seals and suitable compressor lubricants.',
+      },
+      {
+        label: 'Compressor Breakdown Repairs',
+        href: '/services#compressor-breakdown-repairs',
+        route: '/services',
+        hash: 'compressor-breakdown-repairs',
+        description: 'Targeted repair support across industrial rotary screw compressors.',
+      },
+    ],
+    publishedDate: '2026-06-17',
+    publishedLabel: '17 June 2026',
+    ctaHeading: 'Noticing oil in your compressed air lines?',
+    ctaCopy:
+      'Share your compressor brand, oil consumption changes and symptoms with Compress Sync Solutions to arrange an inspection in Bulawayo.',
+    keyTopics: [
+      'Oil Carryover',
+      'Separator Elements',
+      'Oil Return Lines',
+      'Lubricant Selection',
+      'Fault Diagnosis',
+    ],
+    enquiryService: 'Compressor fault diagnosis',
+  },
+  {
+    route: '/blog/screw-compressor-loading-unloading-problems',
+    slug: 'screw-compressor-loading-unloading-problems',
+    category: 'Controls & Pressure',
+    breadcrumbLabel: 'Loading and Unloading Problems',
+    title: 'Why Does Your Rotary Screw Compressor Keep Loading and Unloading?',
+    seoTitle: 'Screw Compressor Loading and Unloading Problems: Causes and Diagnosis',
+    metaDescription:
+      'Does your rotary screw compressor keep loading and unloading? Understand pressure control, inlet valve problems and common causes of compressor cycling issues.',
+    primaryKeyword: 'Screw compressor loading and unloading problems',
+    secondaryKeywords: [
+      'Air compressor keeps loading and unloading',
+      'Screw compressor not loading',
+      'Compressor unloading problems',
+      'Air compressor pressure control',
+      'Compressor inlet valve problems',
+      'Rotary screw compressor troubleshooting',
+      'Industrial compressor pressure switch',
+      'Kaishan compressor troubleshooting',
+      'Atlas Copco compressor faults',
+      'Ingersoll Rand compressor servicing',
+    ],
+    excerpt:
+      'Understand how loading and unloading controls regulate industrial rotary screw compressors, why frequent cycling happens, and how to diagnose pressure sensor, leak and inlet valve issues.',
+    heroImage: blogLoadingUnloadingImg,
+    heroImageAlt:
+      'Stationary enclosed industrial rotary screw air compressor with recessed controller panel, cooling louvres, galvanized exhaust ducting, vertical air receiver tank and overhead valve manifold inside a factory compressor room',
+    heroCaption:
+      'A conventional industrial rotary screw compressor installation showing the controller enclosure, receiver tank and overhead pressure manifold.',
+    showIntroHeading: false,
+    introParagraphs: [
+      'Industrial rotary screw compressors use loading and unloading controls to regulate compressed air production according to system demand.',
+      'When the compressed air system requires more air, the compressor may enter a loaded operating condition.',
+      'When the required pressure is reached, the compressor may unload or reduce its output depending on its control arrangement.',
+      'Problems with this operating cycle can affect compressor performance and energy consumption.',
+    ],
+    sections: [
+      {
+        id: 'what-loading-unloading-means',
+        heading: 'What Does Loading and Unloading Mean in a Screw Compressor?',
+        paragraphs: [
+          'Loading refers to the operating condition in which the compressor actively draws in and compresses air to supply the system.',
+          'Unloading refers to a control condition in which the compressor reduces or stops delivering compressed air while the motor may continue running, depending on the machine design.',
+          'The compressor controller manages these operating conditions using pressure measurements and other control inputs.',
+          'Different compressor models use different control arrangements.',
+        ],
+      },
+      {
+        id: 'why-compressor-keeps-cycling',
+        heading: 'Why Does a Screw Compressor Keep Loading and Unloading?',
+        subSections: [
+          {
+            heading: '1. Fluctuating Compressed Air Demand',
+            paragraphs: [
+              'When connected equipment has changing air consumption, the compressor may load and unload in response to system pressure.',
+              'Frequent changes in demand can result in more frequent operating cycles.',
+            ],
+          },
+          {
+            heading: '2. Air Leaks in the Distribution System',
+            paragraphs: [
+              'Leaks allow compressed air to escape.',
+              'The compressor may therefore need to load more frequently to restore system pressure.',
+              [
+                'A proper inspection should include pipework, fittings, hoses and connections. Read more about ',
+                {
+                  text: 'how compressed air leaks increase industrial operating costs',
+                  href: '/blog/compressed-air-leaks-industrial-costs',
+                  route: '/blog/compressed-air-leaks-industrial-costs',
+                },
+                '.',
+              ],
+            ],
+          },
+          {
+            heading: '3. Incorrect Pressure Control Settings',
+            paragraphs: [
+              'Incorrect pressure settings or unsuitable control parameters can affect compressor loading and unloading behaviour.',
+              "Settings should be checked against the manufacturer's requirements and the actual compressed air system.",
+            ],
+          },
+          {
+            heading: '4. Faulty Pressure Sensor or Transducer',
+            paragraphs: [
+              'The compressor controller relies on pressure information to manage operation.',
+              'An inaccurate pressure reading may cause the controller to make incorrect loading or unloading decisions.',
+            ],
+          },
+          {
+            heading: '5. Inlet Valve Problems',
+            paragraphs: [
+              'The inlet valve controls air entering the compressor.',
+              'A mechanical or control fault affecting the inlet valve may interfere with normal loading and unloading operation.',
+            ],
+          },
+          {
+            heading: '6. Compressor Capacity and System Demand',
+            paragraphs: [
+              'A compressor that is unsuitable for the actual air demand may experience frequent operating changes.',
+              "The compressor's output should be assessed against the compressed air consumption of the connected equipment.",
+            ],
+          },
+        ],
+      },
+      {
+        id: 'is-frequent-cycling-normal',
+        heading: 'Is Frequent Loading and Unloading Normal?',
+        paragraphs: [
+          'Some loading and unloading is part of normal compressor operation.',
+          'However, unusually frequent cycling, unstable pressure or repeated control warnings may indicate a problem.',
+          'The acceptable operating behaviour depends on the compressor model, control arrangement and system demand.',
+        ],
+      },
+      {
+        id: 'how-fault-is-diagnosed',
+        heading: 'How Is a Loading and Unloading Fault Diagnosed?',
+        listHeading: 'A systematic assessment may include:',
+        bullets: [
+          'Reviewing compressor fault history.',
+          'Checking pressure readings.',
+          'Assessing the pressure sensor or transducer.',
+          'Inspecting the inlet valve and control arrangement.',
+          'Checking for compressed air leaks.',
+          'Reviewing pressure settings.',
+          'Comparing compressor capacity with system demand.',
+        ],
+        closingParagraphs: [
+          [
+            'The actual cause must be established through structured ',
+            {
+              text: 'compressor fault diagnosis',
+              href: '/services#compressor-fault-diagnosis',
+              route: '/services',
+              hash: 'compressor-fault-diagnosis',
+            },
+            ' before changing control settings or replacing components.',
+          ],
+        ],
+      },
+      {
+        id: 'loading-unloading-across-brands',
+        heading: 'Loading and Unloading Problems Across Compressor Brands',
+        paragraphs: [
+          'Compress Sync Solutions specialises in industrial rotary screw compressors, including:',
+        ],
+        bullets: ['Kaishan', 'Kaitain', 'Ingersoll Rand', 'CompAir', 'Atlas Copco'],
+        closingParagraphs: [
+          'The control systems and operating arrangements vary between manufacturers and models.',
+          'Correct diagnosis requires identification of the actual compressor and its control system.',
+        ],
+      },
+      {
+        id: 'troubleshooting-in-bulawayo',
+        heading: 'Industrial Screw Compressor Troubleshooting in Bulawayo',
+        paragraphs: [
+          [
+            'If your industrial screw compressor keeps loading and unloading, experiences unstable pressure or displays abnormal operating behaviour, ',
+            {
+              text: 'contact Compress Sync Solutions',
+              href: '/contact#enquiry-form',
+              route: '/contact',
+              hash: 'enquiry-form',
+            },
+            '.',
+          ],
+          [
+            'We provide industrial compressor troubleshooting, ',
+            {
+              text: 'maintenance and technical support',
+              href: '/services#compressor-maintenance-and-technical-support',
+              route: '/services',
+              hash: 'compressor-maintenance-and-technical-support',
+            },
+            ', and ',
+            {
+              text: 'compressor breakdown repairs',
+              href: '/services#compressor-breakdown-repairs',
+              route: '/services',
+              hash: 'compressor-breakdown-repairs',
+            },
+            ' in Bulawayo, Zimbabwe. We Keep You Pressurized!',
+          ],
+        ],
+      },
+    ],
+    relatedServices: [
+      {
+        label: 'Compressor Fault Diagnosis',
+        href: '/services#compressor-fault-diagnosis',
+        route: '/services',
+        hash: 'compressor-fault-diagnosis',
+        description: 'Testing pressure transducers, inlet valves, settings and control logic.',
+      },
+      {
+        label: 'Maintenance & Technical Support',
+        href: '/services#compressor-maintenance-and-technical-support',
+        route: '/services',
+        hash: 'compressor-maintenance-and-technical-support',
+        description: 'Ongoing operational tuning and technical assistance across Zimbabwe.',
+      },
+      {
+        label: 'Compressor Breakdown Repairs',
+        href: '/services#compressor-breakdown-repairs',
+        route: '/services',
+        hash: 'compressor-breakdown-repairs',
+        description: 'Repair and replacement of faulty inlet valves, sensors and control components.',
+      },
+    ],
+    publishedDate: '2026-09-22',
+    publishedLabel: '22 September 2026',
+    ctaHeading: 'Compressor cycling too frequently or failing to load properly?',
+    ctaCopy:
+      'Share your compressor brand, pressure settings and fault history with our Bulawayo technicians for systematic troubleshooting.',
+    keyTopics: [
+      'Loading & Unloading',
+      'Pressure Control',
+      'Inlet Valve Faults',
+      'Sensor Diagnostics',
+      'System Demand',
     ],
     enquiryService: 'Compressor fault diagnosis',
   },

@@ -20,6 +20,9 @@ export type AppRoute =
   | '/blog/rotary-screw-compressor-servicing-zimbabwe'
   | '/blog/rotary-screw-compressor-airend-problems'
   | '/blog/industrial-screw-compressor-electrical-faults'
+  | '/blog/how-does-a-rotary-screw-air-compressor-work'
+  | '/blog/screw-compressor-oil-carryover-causes'
+  | '/blog/screw-compressor-loading-unloading-problems'
   | '/contact'
   | '/service-desk';
 
@@ -43,6 +46,9 @@ const VALID_ROUTES = new Set<AppRoute>([
   '/blog/rotary-screw-compressor-servicing-zimbabwe',
   '/blog/rotary-screw-compressor-airend-problems',
   '/blog/industrial-screw-compressor-electrical-faults',
+  '/blog/how-does-a-rotary-screw-air-compressor-work',
+  '/blog/screw-compressor-oil-carryover-causes',
+  '/blog/screw-compressor-loading-unloading-problems',
   '/contact',
   '/service-desk',
 ]);

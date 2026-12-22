@@ -128,6 +128,24 @@ const ROUTE_META: Record<AppRoute, RouteMeta> = {
     breadcrumbName:
       'Industrial Rotary Screw Compressor Electrical Faults: Causes and Troubleshooting',
   },
+  '/blog/how-does-a-rotary-screw-air-compressor-work': {
+    title: 'How Does a Rotary Screw Air Compressor Work? | Industrial Compressor Guide',
+    description:
+      'Understand how an industrial rotary screw air compressor works, including its airend, rotors, oil system, separator and cooling components.',
+    breadcrumbName: 'How Does an Industrial Rotary Screw Air Compressor Work?',
+  },
+  '/blog/screw-compressor-oil-carryover-causes': {
+    title: 'Screw Compressor Oil Carryover: Causes and Solutions | Zimbabwe',
+    description:
+      'Finding oil in your compressed air lines? Understand screw compressor oil carryover, possible separator problems and why accurate diagnosis matters.',
+    breadcrumbName: 'Why Is Your Rotary Screw Compressor Carrying Oil Into the Air Lines?',
+  },
+  '/blog/screw-compressor-loading-unloading-problems': {
+    title: 'Screw Compressor Loading and Unloading Problems: Causes and Diagnosis',
+    description:
+      'Does your rotary screw compressor keep loading and unloading? Understand pressure control, inlet valve problems and common causes of compressor cycling issues.',
+    breadcrumbName: 'Why Does Your Rotary Screw Compressor Keep Loading and Unloading?',
+  },
   '/contact': {
     title: 'Contact Us | COMPRESS SYNC SOLUTIONS (PVT) LTD',
     description:
@@ -173,6 +191,7 @@ export function SeoHead() {
     const activeBlogPost = getBlogPostByRoute(currentRoute);
 
     document.title = meta.title;
+    upsertMeta('name', 'robots', 'index, follow');
     upsertMeta('name', 'description', meta.description);
     upsertMeta('property', 'og:title', meta.title);
     upsertMeta('property', 'og:description', meta.description);
