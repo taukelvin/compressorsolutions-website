@@ -70,6 +70,64 @@ const ROUTE_META: Record<AppRoute, RouteMeta> = {
       'Discover how compressed air leaks increase electricity costs, reduce system pressure and affect industrial productivity. Learn how businesses can identify and prevent air leaks.',
     breadcrumbName: 'How Compressed Air Leaks Increase Industrial Operating Costs',
   },
+  '/blog/industrial-air-compressor-repair-bulawayo': {
+    title: 'Industrial Air Compressor Repair in Bulawayo, Zimbabwe | Compress Sync Solutions',
+    description:
+      'Looking for industrial air compressor repairs in Bulawayo? Learn about common compressor faults, professional diagnosis and reliable repair services.',
+    breadcrumbName:
+      'Industrial Air Compressor Repair in Bulawayo: Keeping Your Equipment Running Reliably',
+  },
+  '/blog/industrial-air-compressor-overheating-causes': {
+    title: 'Industrial Air Compressor Overheating: Causes and Solutions | Zimbabwe',
+    description:
+      'Is your industrial air compressor overheating? Understand common causes, warning signs and the importance of professional compressor diagnosis.',
+    breadcrumbName:
+      'Why Is Your Industrial Air Compressor Overheating? Common Causes and Solutions',
+  },
+  '/blog/low-industrial-air-compressor-pressure-causes': {
+    title: 'Low Air Compressor Pressure: Causes and Solutions | Bulawayo, Zimbabwe',
+    description:
+      'Experiencing low air compressor pressure? Discover common causes, possible system faults and how professional compressor troubleshooting can help.',
+    breadcrumbName:
+      'Low Air Compressor Pressure: Common Causes and How to Diagnose the Problem',
+  },
+  '/blog/industrial-air-compressor-installation-bulawayo': {
+    title: 'Industrial Air Compressor Installation in Bulawayo | Zimbabwe',
+    description:
+      'Planning an industrial air compressor installation in Bulawayo? Understand equipment positioning, ventilation, pipework and system requirements.',
+    breadcrumbName: 'Industrial Air Compressor Installation: What Businesses Need to Know',
+  },
+  '/blog/water-in-compressed-air-lines-causes-solutions': {
+    title: 'Water in Compressed Air Lines: Causes and Solutions | Zimbabwe',
+    description:
+      'Finding water in your compressed air lines? Understand why moisture develops, how it affects industrial equipment and what system checks are important.',
+    breadcrumbName: 'Why Is There Water in Your Compressed Air Lines? Causes and Solutions',
+  },
+  '/blog/how-to-choose-industrial-air-compressor': {
+    title: 'How to Choose the Right Industrial Air Compressor | Zimbabwe',
+    description:
+      'Choosing an industrial air compressor? Learn how to assess air demand, pressure requirements, operating conditions and equipment suitability.',
+    breadcrumbName: 'How to Choose the Right Industrial Air Compressor for Your Business',
+  },
+  '/blog/rotary-screw-compressor-servicing-zimbabwe': {
+    title: 'Rotary Screw Compressor Servicing in Zimbabwe | Kaishan, Atlas Copco & More',
+    description:
+      'Learn what industrial rotary screw compressor servicing involves. Compress Sync Solutions supports Kaishan, Kaitain, Ingersoll Rand, CompAir and Atlas Copco compressors in Bulawayo.',
+    breadcrumbName: 'Rotary Screw Air Compressor Servicing: What Industrial Operators Should Know',
+  },
+  '/blog/rotary-screw-compressor-airend-problems': {
+    title: 'Rotary Screw Compressor Airend Problems: Symptoms and Diagnosis',
+    description:
+      'Learn about rotary screw compressor airend problems, common warning signs and why accurate diagnosis matters for industrial compressor repairs.',
+    breadcrumbName: 'Rotary Screw Compressor Airend Problems: Warning Signs and Diagnosis',
+  },
+  '/blog/industrial-screw-compressor-electrical-faults': {
+    title: 'Industrial Air Compressor Electrical Faults: Causes and Diagnosis',
+    description:
+      'Experiencing industrial air compressor electrical faults? Understand common motor, power supply and control system problems affecting rotary screw compressors.',
+    breadcrumbName:
+      'Industrial Rotary Screw Compressor Electrical Faults: Causes and Troubleshooting',
+  },
   '/contact': {
     title: 'Contact Us | COMPRESS SYNC SOLUTIONS (PVT) LTD',
     description:

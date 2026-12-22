@@ -35,7 +35,9 @@ export function BlogIndexPage() {
       <section className="bg-white py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="space-y-8">
-            {BLOG_POSTS.map((post) => (
+            {[...BLOG_POSTS]
+              .sort((a, b) => b.publishedDate.localeCompare(a.publishedDate))
+              .map((post) => (
               <article
                 key={post.route}
                 className="overflow-hidden rounded-lg border border-[#B9D2EA] border-t-2 border-t-[#35BDB0] bg-white lg:grid lg:grid-cols-12"

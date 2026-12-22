@@ -223,6 +223,79 @@ export function ServicesPage() {
           </div>
         </div>
       </section>
+
+      {/* Related Technical Guides */}
+      <section className="border-t border-[#D6E5F3] bg-white py-12 lg:py-14">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <p className="text-xs font-semibold text-[#0877C9]">Technical Guides</p>
+              <h2 className="mt-1.5 text-2xl font-bold tracking-tight text-[#0877C9]">
+                Helpful Industrial Compressed Air Reading
+              </h2>
+            </div>
+            <a
+              href="/blog"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('/blog');
+              }}
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0877C9] transition-colors hover:text-[#075A96]"
+            >
+              <span>View all guides</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </div>
+
+          <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-3">
+            {[
+              {
+                route: '/blog/industrial-air-compressor-installation-bulawayo' as const,
+                category: 'Installation Guide',
+                title: 'Industrial Air Compressor Installation: What Businesses Need to Know',
+                summary:
+                  'Positioning, electrical supply, distribution pipework, ventilation and commissioning checks.',
+              },
+              {
+                route: '/blog/water-in-compressed-air-lines-causes-solutions' as const,
+                category: 'Air Treatment Guide',
+                title: 'Why Is There Water in Your Compressed Air Lines? Causes and Solutions',
+                summary:
+                  'How condensation forms, risks to pipework and tools, air dryers and drainage checks.',
+              },
+              {
+                route: '/blog/how-to-choose-industrial-air-compressor' as const,
+                category: 'Buyer Guide',
+                title: 'How to Choose the Right Industrial Air Compressor for Your Business',
+                summary:
+                  'Assessing airflow demand, operating pressure, compressor type and maintenance support.',
+              },
+            ].map((guide) => (
+              <a
+                key={guide.route}
+                href={guide.route}
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate(guide.route);
+                }}
+                className="group flex flex-col justify-between rounded-lg border border-[#B9D2EA] border-t-2 border-t-[#35BDB0] bg-[#F4F9FF] p-5 transition-colors hover:border-[#0877C9] hover:bg-[#E8F3FC]"
+              >
+                <div>
+                  <p className="text-xs font-semibold text-[#0877C9]">{guide.category}</p>
+                  <h3 className="mt-2 text-base font-bold leading-snug text-[#17343B] group-hover:text-[#0877C9]">
+                    {guide.title}
+                  </h3>
+                  <p className="mt-2 text-xs leading-relaxed text-[#3D5760]">{guide.summary}</p>
+                </div>
+                <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#0877C9]">
+                  <span>Read guide</span>
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

@@ -11,6 +11,15 @@ export type AppRoute =
   | '/blog/industrial-air-compressor-maintenance-zimbabwe'
   | '/blog/signs-industrial-air-compressor-needs-repair'
   | '/blog/compressed-air-leaks-industrial-costs'
+  | '/blog/industrial-air-compressor-repair-bulawayo'
+  | '/blog/industrial-air-compressor-overheating-causes'
+  | '/blog/low-industrial-air-compressor-pressure-causes'
+  | '/blog/industrial-air-compressor-installation-bulawayo'
+  | '/blog/water-in-compressed-air-lines-causes-solutions'
+  | '/blog/how-to-choose-industrial-air-compressor'
+  | '/blog/rotary-screw-compressor-servicing-zimbabwe'
+  | '/blog/rotary-screw-compressor-airend-problems'
+  | '/blog/industrial-screw-compressor-electrical-faults'
   | '/contact'
   | '/service-desk';
 
@@ -25,6 +34,15 @@ const VALID_ROUTES = new Set<AppRoute>([
   '/blog/industrial-air-compressor-maintenance-zimbabwe',
   '/blog/signs-industrial-air-compressor-needs-repair',
   '/blog/compressed-air-leaks-industrial-costs',
+  '/blog/industrial-air-compressor-repair-bulawayo',
+  '/blog/industrial-air-compressor-overheating-causes',
+  '/blog/low-industrial-air-compressor-pressure-causes',
+  '/blog/industrial-air-compressor-installation-bulawayo',
+  '/blog/water-in-compressed-air-lines-causes-solutions',
+  '/blog/how-to-choose-industrial-air-compressor',
+  '/blog/rotary-screw-compressor-servicing-zimbabwe',
+  '/blog/rotary-screw-compressor-airend-problems',
+  '/blog/industrial-screw-compressor-electrical-faults',
   '/contact',
   '/service-desk',
 ]);

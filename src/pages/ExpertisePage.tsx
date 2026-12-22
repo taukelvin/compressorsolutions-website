@@ -150,6 +150,79 @@ export function ExpertisePage() {
           </div>
         </div>
       </section>
+
+      {/* Related Technical Guides */}
+      <section className="border-t border-[#D6E5F3] bg-white py-12 lg:py-14">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <p className="text-xs font-semibold text-[#0877C9]">Rotary Screw Guides</p>
+              <h2 className="mt-1.5 text-2xl font-bold tracking-tight text-[#0877C9]">
+                Technical Reading Across Serviced Brands
+              </h2>
+            </div>
+            <a
+              href="/blog"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('/blog');
+              }}
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0877C9] transition-colors hover:text-[#075A96]"
+            >
+              <span>View all guides</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </div>
+
+          <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-3">
+            {[
+              {
+                route: '/blog/rotary-screw-compressor-servicing-zimbabwe' as const,
+                category: 'Rotary Screw Servicing',
+                title: 'Rotary Screw Air Compressor Servicing: What Industrial Operators Should Know',
+                summary:
+                  'Intake, lubrication, separation, cooling and control checks across Kaishan, Kaitain, Ingersoll Rand, CompAir and Atlas Copco.',
+              },
+              {
+                route: '/blog/rotary-screw-compressor-airend-problems' as const,
+                category: 'Airend Diagnostics',
+                title: 'Rotary Screw Compressor Airend Problems: Warning Signs and Diagnosis',
+                summary:
+                  'Spotting mechanical noise, vibration, heat and oil contamination before major strip-down work is authorised.',
+              },
+              {
+                route: '/blog/industrial-screw-compressor-electrical-faults' as const,
+                category: 'Electrical & Controls',
+                title: 'Industrial Rotary Screw Compressor Electrical Faults: Causes and Troubleshooting',
+                summary:
+                  'Starting failures, overload trips, controller alarms, power supply stability and safe operator steps.',
+              },
+            ].map((guide) => (
+              <a
+                key={guide.route}
+                href={guide.route}
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate(guide.route);
+                }}
+                className="group flex flex-col justify-between rounded-lg border border-[#B9D2EA] border-t-2 border-t-[#35BDB0] bg-[#F4F9FF] p-5 transition-colors hover:border-[#0877C9] hover:bg-[#E8F3FC]"
+              >
+                <div>
+                  <p className="text-xs font-semibold text-[#0877C9]">{guide.category}</p>
+                  <h3 className="mt-2 text-base font-bold leading-snug text-[#17343B] group-hover:text-[#0877C9]">
+                    {guide.title}
+                  </h3>
+                  <p className="mt-2 text-xs leading-relaxed text-[#3D5760]">{guide.summary}</p>
+                </div>
+                <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#0877C9]">
+                  <span>Read guide</span>
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

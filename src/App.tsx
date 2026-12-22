@@ -39,6 +39,15 @@ function ActivePage() {
     case '/blog/industrial-air-compressor-maintenance-zimbabwe':
     case '/blog/signs-industrial-air-compressor-needs-repair':
     case '/blog/compressed-air-leaks-industrial-costs':
+    case '/blog/industrial-air-compressor-repair-bulawayo':
+    case '/blog/industrial-air-compressor-overheating-causes':
+    case '/blog/low-industrial-air-compressor-pressure-causes':
+    case '/blog/industrial-air-compressor-installation-bulawayo':
+    case '/blog/water-in-compressed-air-lines-causes-solutions':
+    case '/blog/how-to-choose-industrial-air-compressor':
+    case '/blog/rotary-screw-compressor-servicing-zimbabwe':
+    case '/blog/rotary-screw-compressor-airend-problems':
+    case '/blog/industrial-screw-compressor-electrical-faults':
       return <BlogPostPage />;
     case '/contact':
       return <ContactPage />;

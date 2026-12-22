@@ -54,6 +54,51 @@ const SITE_ROUTES = [
     priority: '0.85',
     changefreq: 'monthly',
   },
+  {
+    path: '/blog/industrial-air-compressor-repair-bulawayo',
+    priority: '0.85',
+    changefreq: 'monthly',
+  },
+  {
+    path: '/blog/industrial-air-compressor-overheating-causes',
+    priority: '0.85',
+    changefreq: 'monthly',
+  },
+  {
+    path: '/blog/low-industrial-air-compressor-pressure-causes',
+    priority: '0.85',
+    changefreq: 'monthly',
+  },
+  {
+    path: '/blog/industrial-air-compressor-installation-bulawayo',
+    priority: '0.85',
+    changefreq: 'monthly',
+  },
+  {
+    path: '/blog/water-in-compressed-air-lines-causes-solutions',
+    priority: '0.85',
+    changefreq: 'monthly',
+  },
+  {
+    path: '/blog/how-to-choose-industrial-air-compressor',
+    priority: '0.85',
+    changefreq: 'monthly',
+  },
+  {
+    path: '/blog/rotary-screw-compressor-servicing-zimbabwe',
+    priority: '0.85',
+    changefreq: 'monthly',
+  },
+  {
+    path: '/blog/rotary-screw-compressor-airend-problems',
+    priority: '0.85',
+    changefreq: 'monthly',
+  },
+  {
+    path: '/blog/industrial-screw-compressor-electrical-faults',
+    priority: '0.85',
+    changefreq: 'monthly',
+  },
   { path: '/about', priority: '0.8', changefreq: 'monthly' },
   { path: '/contact', priority: '0.9', changefreq: 'monthly' },
 ];

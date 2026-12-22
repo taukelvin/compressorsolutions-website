@@ -11,7 +11,39 @@ import { IndustrialImage } from '../components/IndustrialImage';
 import { WhatsAppIcon } from '../components/SocialIcons';
 import { useRouter } from '../context/RouterContext';
 import { useSiteConfig } from '../context/SiteConfigContext';
-import { BLOG_COMPANY_CONTACT, BLOG_POSTS, getBlogPostByRoute } from '../data/blogPosts';
+import {
+  BLOG_COMPANY_CONTACT,
+  BLOG_POSTS,
+  type ParagraphContent,
+  getBlogPostByRoute,
+} from '../data/blogPosts';
+
+function renderParagraphContent(
+  content: ParagraphContent,
+  navigate: ReturnType<typeof useRouter>['navigate'],
+) {
+  if (typeof content === 'string') {
+    return content;
+  }
+  return content.map((part, i) => {
+    if (typeof part === 'string') {
+      return <span key={i}>{part}</span>;
+    }
+    return (
+      <a
+        key={i}
+        href={part.href}
+        onClick={(e) => {
+          e.preventDefault();
+          navigate(part.route, part.hash);
+        }}
+        className="font-semibold text-[#0877C9] underline decoration-[#0877C9]/45 underline-offset-2 transition-colors hover:text-[#075A96] hover:decoration-[#075A96]"
+      >
+        {part.text}
+      </a>
+    );
+  });
+}
 
 export function BlogPostPage() {
   const { currentRoute, navigate } = useRouter();
@@ -41,14 +73,19 @@ export function BlogPostPage() {
     );
   }
 
-  const relatedPosts = BLOG_POSTS.filter((p) => p.route !== post.route);
+  const relatedPosts = [...BLOG_POSTS]
+    .filter((p) => p.route !== post.route)
+    .sort((a, b) => b.publishedDate.localeCompare(a.publishedDate))
+    .slice(0, 4);
 
   const tocItems = [
     ...post.sections.map((section) => ({
       id: section.id,
       label: section.heading,
     })),
-    { id: 'conclusion', label: 'Conclusion' },
+    ...(post.conclusionParagraphs && post.conclusionParagraphs.length > 0
+      ? [{ id: 'conclusion', label: 'Conclusion' }]
+      : []),
   ];
 
   const handleJump = (id: string) => {
@@ -138,16 +175,25 @@ export function BlogPostPage() {
             </figure>
 
             {/* Introduction */}
-            <section aria-labelledby="introduction-heading" className="mt-10">
-              <h2
-                id="introduction-heading"
-                className="text-2xl font-bold tracking-tight text-[#0877C9]"
+            <section
+              aria-labelledby={post.showIntroHeading === false ? undefined : 'introduction-heading'}
+              className="mt-10"
+            >
+              {post.showIntroHeading !== false && (
+                <h2
+                  id="introduction-heading"
+                  className="text-2xl font-bold tracking-tight text-[#0877C9]"
+                >
+                  Introduction
+                </h2>
+              )}
+              <div
+                className={`${
+                  post.showIntroHeading === false ? '' : 'mt-4'
+                } space-y-4 text-base leading-relaxed text-[#17343B]`}
               >
-                Introduction
-              </h2>
-              <div className="mt-4 space-y-4 text-base leading-relaxed text-[#17343B]">
                 {post.introParagraphs.map((paragraph, idx) => (
-                  <p key={idx}>{paragraph}</p>
+                  <p key={idx}>{renderParagraphContent(paragraph, navigate)}</p>
                 ))}
               </div>
             </section>
@@ -171,7 +217,24 @@ export function BlogPostPage() {
                   {section.paragraphs && (
                     <div className="mt-4 space-y-4 text-base leading-relaxed text-[#17343B]">
                       {section.paragraphs.map((paragraph, idx) => (
-                        <p key={idx}>{paragraph}</p>
+                        <p key={idx}>{renderParagraphContent(paragraph, navigate)}</p>
+                      ))}
+                    </div>
+                  )}
+
+                  {section.subSections && (
+                    <div className="mt-6 space-y-6">
+                      {section.subSections.map((sub) => (
+                        <div key={sub.heading}>
+                          <h3 className="text-lg font-bold tracking-tight text-[#17343B]">
+                            {sub.heading}
+                          </h3>
+                          <div className="mt-2.5 space-y-3 text-base leading-relaxed text-[#17343B]">
+                            {sub.paragraphs.map((paragraph, pIdx) => (
+                              <p key={pIdx}>{renderParagraphContent(paragraph, navigate)}</p>
+                            ))}
+                          </div>
+                        </div>
                       ))}
                     </div>
                   )}
@@ -245,7 +308,7 @@ export function BlogPostPage() {
                   {section.closingParagraphs && (
                     <div className="mt-5 space-y-4 text-base leading-relaxed text-[#17343B]">
                       {section.closingParagraphs.map((paragraph, idx) => (
-                        <p key={idx}>{paragraph}</p>
+                        <p key={idx}>{renderParagraphContent(paragraph, navigate)}</p>
                       ))}
                     </div>
                   )}
@@ -253,23 +316,25 @@ export function BlogPostPage() {
               ))}
 
               {/* Conclusion */}
-              <section
-                id="conclusion"
-                aria-labelledby="conclusion-heading"
-                className="scroll-mt-24 pt-10"
-              >
-                <h2
-                  id="conclusion-heading"
-                  className="text-2xl font-bold tracking-tight text-[#0877C9]"
+              {post.conclusionParagraphs && post.conclusionParagraphs.length > 0 && (
+                <section
+                  id="conclusion"
+                  aria-labelledby="conclusion-heading"
+                  className="scroll-mt-24 pt-10"
                 >
-                  Conclusion
-                </h2>
-                <div className="mt-4 space-y-4 text-base leading-relaxed text-[#17343B]">
-                  {post.conclusionParagraphs.map((paragraph, idx) => (
-                    <p key={idx}>{paragraph}</p>
-                  ))}
-                </div>
-              </section>
+                  <h2
+                    id="conclusion-heading"
+                    className="text-2xl font-bold tracking-tight text-[#0877C9]"
+                  >
+                    Conclusion
+                  </h2>
+                  <div className="mt-4 space-y-4 text-base leading-relaxed text-[#17343B]">
+                    {post.conclusionParagraphs.map((paragraph, idx) => (
+                      <p key={idx}>{renderParagraphContent(paragraph, navigate)}</p>
+                    ))}
+                  </div>
+                </section>
+              )}
             </div>
 
             {/* Standardized Customer Enquiry CTA Box */}
@@ -485,6 +550,17 @@ export function BlogPostPage() {
                       </li>
                     ))}
                   </ul>
+                  <a
+                    href="/blog"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigate('/blog');
+                    }}
+                    className="mt-4 inline-flex items-center gap-1.5 border-t border-[#D6E5F3] pt-3 text-xs font-semibold text-[#0877C9] transition-colors hover:text-[#075A96]"
+                  >
+                    <span>View all {BLOG_POSTS.length} articles</span>
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
                 </div>
               )}
             </div>
