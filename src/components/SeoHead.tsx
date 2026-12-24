@@ -231,17 +231,27 @@ export function SeoHead() {
     }
 
     const gaId = ((import.meta.env.VITE_GA_MEASUREMENT_ID as string | undefined) || '').trim();
-    if (/^G-[A-Z0-9]+$/i.test(gaId) && !document.getElementById('css-ga4-script')) {
-      const script = document.createElement('script');
-      script.id = 'css-ga4-script';
-      script.async = true;
-      script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`;
-      document.head.appendChild(script);
+    if (/^G-[A-Z0-9]+$/i.test(gaId) && !document.getElementById('css-ga4-init')) {
+      const win = window as unknown as { gtag?: (...args: unknown[]) => void };
+      if (typeof win.gtag === 'function') {
+        win.gtag('config', gaId, { anonymize_ip: true });
+        const marker = document.createElement('meta');
+        marker.id = 'css-ga4-init';
+        marker.name = 'css-ga4-configured';
+        marker.content = gaId;
+        document.head.appendChild(marker);
+      } else if (!document.getElementById('css-ga4-script')) {
+        const script = document.createElement('script');
+        script.id = 'css-ga4-script';
+        script.async = true;
+        script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`;
+        document.head.appendChild(script);
 
-      const inline = document.createElement('script');
-      inline.id = 'css-ga4-init';
-      inline.textContent = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${gaId}',{anonymize_ip:true});`;
-      document.head.appendChild(inline);
+        const inline = document.createElement('script');
+        inline.id = 'css-ga4-init';
+        inline.textContent = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${gaId}',{anonymize_ip:true});`;
+        document.head.appendChild(inline);
+      }
     }
 
     const orgSchema = {
