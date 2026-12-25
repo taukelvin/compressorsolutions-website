@@ -158,10 +158,23 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-[#2A4C58] pt-8 text-xs text-[#A9C7DC] sm:flex-row sm:items-center sm:justify-between">
-          <span>
-            &copy; {new Date().getFullYear()} {config.company.legalName}
-          </span>
+        <div className="mt-12 flex flex-col gap-3 border-t border-[#2A4C58] pt-8 text-xs text-[#A9C7DC] sm:flex-row sm:items-start sm:justify-between">
+          <div className="space-y-1">
+            <p>
+              &copy; {new Date().getFullYear()} {config.company.legalName}
+            </p>
+            <p className="text-[11px] text-[#8FB1C8]">
+              Website designed by{' '}
+              <a
+                href="https://www.aphrotrix.co.zw"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-[#A9C7DC] underline decoration-[#35BDB0]/50 underline-offset-2 transition-colors hover:text-[#35BDB0] hover:decoration-[#35BDB0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                Aphrotrix
+              </a>
+            </p>
+          </div>
           <div className="flex items-center gap-3">
             <a
               href="/service-desk"
