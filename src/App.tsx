@@ -54,6 +54,9 @@ function ActivePage() {
     case '/blog/industrial-air-compressor-major-overhaul-zimbabwe':
     case '/blog/rotary-screw-compressor-airend-overhaul-rebuilding':
     case '/blog/industrial-air-compressor-preventative-maintenance-bulawayo':
+    case '/blog/industrial-air-compressor-pressure-problems':
+    case '/blog/rotary-screw-compressor-excessive-noise-vibration':
+    case '/blog/industrial-air-compressor-motor-problems-repairs':
       return <BlogPostPage />;
     case '/contact':
       return <ContactPage />;

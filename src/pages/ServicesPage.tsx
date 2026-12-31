@@ -291,6 +291,27 @@ export function ServicesPage() {
                 summary:
                   'Scheduled inspections, operating monitoring and avoiding costly breakdown repairs.',
               },
+              {
+                route: '/blog/industrial-air-compressor-pressure-problems' as const,
+                category: 'Pressure Diagnostics',
+                title: 'Industrial Air Compressor Pressure Problems: Causes, Diagnosis and Solutions',
+                summary:
+                  'Fluctuations, demand drops, excessive pressure, control loops and filter restrictions.',
+              },
+              {
+                route: '/blog/rotary-screw-compressor-excessive-noise-vibration' as const,
+                category: 'Mechanical Diagnostics',
+                title: 'Rotary Screw Air Compressor Excessive Noise and Vibration: Causes and Diagnosis',
+                summary:
+                  'Bearing noise, coupling alignment, cooling fans, anti-vibration mounts and airend symptoms.',
+              },
+              {
+                route: '/blog/industrial-air-compressor-motor-problems-repairs' as const,
+                category: 'Motor Diagnostics',
+                title: 'Industrial Air Compressor Motor Problems: Diagnosis and Repair in Zimbabwe',
+                summary:
+                  'Motor overheating, starting issues, supply checks, bearings and repair-vs-replace decisions.',
+              },
             ].map((guide) => (
               <a
                 key={guide.route}

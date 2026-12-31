@@ -164,6 +164,24 @@ const ROUTE_META: Record<AppRoute, RouteMeta> = {
       'Practical guide to industrial air compressor preventative maintenance in Bulawayo, Zimbabwe — covering scheduled inspections, monitoring, avoiding breakdowns and manufacturer intervals.',
     breadcrumbName: 'Industrial Air Compressor Preventative Maintenance in Bulawayo, Zimbabwe',
   },
+  '/blog/industrial-air-compressor-pressure-problems': {
+    title: 'Industrial Air Compressor Pressure Problems: Causes, Diagnosis and Solutions',
+    description:
+      'Diagnose industrial air compressor pressure problems including fluctuations, pressure drops under demand, excessive pressure, control system faults and restricted filters in Zimbabwe.',
+    breadcrumbName: 'Industrial Air Compressor Pressure Problems: Causes, Diagnosis and Solutions',
+  },
+  '/blog/rotary-screw-compressor-excessive-noise-vibration': {
+    title: 'Rotary Screw Air Compressor Excessive Noise and Vibration: Causes and Diagnosis',
+    description:
+      'Learn what causes excessive noise and vibration in industrial rotary screw compressors — from bearing wear and coupling misalignment to cooling fan and airend symptoms — and when to arrange diagnosis.',
+    breadcrumbName: 'Rotary Screw Air Compressor Excessive Noise and Vibration: Causes and Diagnosis',
+  },
+  '/blog/industrial-air-compressor-motor-problems-repairs': {
+    title: 'Industrial Air Compressor Motor Problems: Diagnosis and Repair in Zimbabwe',
+    description:
+      'Understand common electric motor problems in rotary screw compressors including overheating, starting failures, power supply faults, bearing wear and repair vs replacement in Bulawayo and Zimbabwe.',
+    breadcrumbName: 'Industrial Air Compressor Motor Problems: Diagnosis and Repair in Zimbabwe',
+  },
   '/contact': {
     title: 'Contact Us | COMPRESS SYNC SOLUTIONS (PVT) LTD',
     description:

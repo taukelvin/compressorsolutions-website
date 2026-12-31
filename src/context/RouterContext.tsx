@@ -26,6 +26,9 @@ export type AppRoute =
   | '/blog/industrial-air-compressor-major-overhaul-zimbabwe'
   | '/blog/rotary-screw-compressor-airend-overhaul-rebuilding'
   | '/blog/industrial-air-compressor-preventative-maintenance-bulawayo'
+  | '/blog/industrial-air-compressor-pressure-problems'
+  | '/blog/rotary-screw-compressor-excessive-noise-vibration'
+  | '/blog/industrial-air-compressor-motor-problems-repairs'
   | '/contact'
   | '/service-desk';
 
@@ -55,6 +58,9 @@ const VALID_ROUTES = new Set<AppRoute>([
   '/blog/industrial-air-compressor-major-overhaul-zimbabwe',
   '/blog/rotary-screw-compressor-airend-overhaul-rebuilding',
   '/blog/industrial-air-compressor-preventative-maintenance-bulawayo',
+  '/blog/industrial-air-compressor-pressure-problems',
+  '/blog/rotary-screw-compressor-excessive-noise-vibration',
+  '/blog/industrial-air-compressor-motor-problems-repairs',
   '/contact',
   '/service-desk',
 ]);

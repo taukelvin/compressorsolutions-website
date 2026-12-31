@@ -140,6 +140,24 @@ const SITE_ROUTES: Array<{
     changefreq: 'monthly',
     publishDate: '2026-10-20',
   },
+  {
+    path: '/blog/industrial-air-compressor-pressure-problems',
+    priority: '0.85',
+    changefreq: 'monthly',
+    publishDate: '2026-02-09',
+  },
+  {
+    path: '/blog/rotary-screw-compressor-excessive-noise-vibration',
+    priority: '0.85',
+    changefreq: 'monthly',
+    publishDate: '2026-05-14',
+  },
+  {
+    path: '/blog/industrial-air-compressor-motor-problems-repairs',
+    priority: '0.85',
+    changefreq: 'monthly',
+    publishDate: '2026-08-07',
+  },
   { path: '/about', priority: '0.8', changefreq: 'monthly' },
   { path: '/contact', priority: '0.9', changefreq: 'monthly' },
 ];
