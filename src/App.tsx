@@ -51,6 +51,9 @@ function ActivePage() {
     case '/blog/how-does-a-rotary-screw-air-compressor-work':
     case '/blog/screw-compressor-oil-carryover-causes':
     case '/blog/screw-compressor-loading-unloading-problems':
+    case '/blog/industrial-air-compressor-major-overhaul-zimbabwe':
+    case '/blog/rotary-screw-compressor-airend-overhaul-rebuilding':
+    case '/blog/industrial-air-compressor-preventative-maintenance-bulawayo':
       return <BlogPostPage />;
     case '/contact':
       return <ContactPage />;

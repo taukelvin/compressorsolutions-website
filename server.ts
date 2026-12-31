@@ -122,6 +122,24 @@ const SITE_ROUTES: Array<{
     changefreq: 'monthly',
     publishDate: '2026-09-22',
   },
+  {
+    path: '/blog/industrial-air-compressor-major-overhaul-zimbabwe',
+    priority: '0.85',
+    changefreq: 'monthly',
+    publishDate: '2026-03-12',
+  },
+  {
+    path: '/blog/rotary-screw-compressor-airend-overhaul-rebuilding',
+    priority: '0.85',
+    changefreq: 'monthly',
+    publishDate: '2026-07-16',
+  },
+  {
+    path: '/blog/industrial-air-compressor-preventative-maintenance-bulawayo',
+    priority: '0.85',
+    changefreq: 'monthly',
+    publishDate: '2026-10-20',
+  },
   { path: '/about', priority: '0.8', changefreq: 'monthly' },
   { path: '/contact', priority: '0.9', changefreq: 'monthly' },
 ];

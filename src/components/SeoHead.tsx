@@ -146,6 +146,24 @@ const ROUTE_META: Record<AppRoute, RouteMeta> = {
       'Does your rotary screw compressor keep loading and unloading? Understand pressure control, inlet valve problems and common causes of compressor cycling issues.',
     breadcrumbName: 'Why Does Your Rotary Screw Compressor Keep Loading and Unloading?',
   },
+  '/blog/industrial-air-compressor-major-overhaul-zimbabwe': {
+    title: 'Industrial Air Compressor Major Overhaul in Zimbabwe: What the Process Involves',
+    description:
+      'Learn what an industrial air compressor major overhaul in Zimbabwe involves, from inspection of the airend, motor and cooling systems to testing, rebuilding and repair-vs-replace decisions.',
+    breadcrumbName: 'Industrial Air Compressor Major Overhaul in Zimbabwe: What the Process Involves',
+  },
+  '/blog/rotary-screw-compressor-airend-overhaul-rebuilding': {
+    title: 'Rotary Screw Compressor Airend Overhaul: Bearings, Rotors and Rebuilding',
+    description:
+      'Learn what a rotary screw compressor airend overhaul involves, including bearing, seal and rotor inspection, clearances, rebuilding vs replacement and signs to seek specialist diagnosis.',
+    breadcrumbName: 'Rotary Screw Compressor Airend Overhaul: Bearings, Rotors and Rebuilding',
+  },
+  '/blog/industrial-air-compressor-preventative-maintenance-bulawayo': {
+    title: 'Industrial Air Compressor Preventative Maintenance in Bulawayo, Zimbabwe',
+    description:
+      'Practical guide to industrial air compressor preventative maintenance in Bulawayo, Zimbabwe — covering scheduled inspections, monitoring, avoiding breakdowns and manufacturer intervals.',
+    breadcrumbName: 'Industrial Air Compressor Preventative Maintenance in Bulawayo, Zimbabwe',
+  },
   '/contact': {
     title: 'Contact Us | COMPRESS SYNC SOLUTIONS (PVT) LTD',
     description:

@@ -270,6 +270,27 @@ export function ServicesPage() {
                 summary:
                   'Assessing airflow demand, operating pressure, compressor type and maintenance support.',
               },
+              {
+                route: '/blog/industrial-air-compressor-major-overhaul-zimbabwe' as const,
+                category: 'Overhaul Guide',
+                title: 'Industrial Air Compressor Major Overhaul in Zimbabwe: What the Process Involves',
+                summary:
+                  'Major overhaul scope, routine servicing comparisons, testing and repair-vs-replace decisions.',
+              },
+              {
+                route: '/blog/rotary-screw-compressor-airend-overhaul-rebuilding' as const,
+                category: 'Airend Rebuilding',
+                title: 'Rotary Screw Compressor Airend Overhaul: Bearings, Rotors and Rebuilding',
+                summary:
+                  'Bearing wear, rotor clearances, seals, rebuilding steps and rebearing vs replacement.',
+              },
+              {
+                route: '/blog/industrial-air-compressor-preventative-maintenance-bulawayo' as const,
+                category: 'Preventative Maintenance',
+                title: 'Industrial Air Compressor Preventative Maintenance in Bulawayo, Zimbabwe',
+                summary:
+                  'Scheduled inspections, operating monitoring and avoiding costly breakdown repairs.',
+              },
             ].map((guide) => (
               <a
                 key={guide.route}

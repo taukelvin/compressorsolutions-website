@@ -23,6 +23,9 @@ export type AppRoute =
   | '/blog/how-does-a-rotary-screw-air-compressor-work'
   | '/blog/screw-compressor-oil-carryover-causes'
   | '/blog/screw-compressor-loading-unloading-problems'
+  | '/blog/industrial-air-compressor-major-overhaul-zimbabwe'
+  | '/blog/rotary-screw-compressor-airend-overhaul-rebuilding'
+  | '/blog/industrial-air-compressor-preventative-maintenance-bulawayo'
   | '/contact'
   | '/service-desk';
 
@@ -49,6 +52,9 @@ const VALID_ROUTES = new Set<AppRoute>([
   '/blog/how-does-a-rotary-screw-air-compressor-work',
   '/blog/screw-compressor-oil-carryover-causes',
   '/blog/screw-compressor-loading-unloading-problems',
+  '/blog/industrial-air-compressor-major-overhaul-zimbabwe',
+  '/blog/rotary-screw-compressor-airend-overhaul-rebuilding',
+  '/blog/industrial-air-compressor-preventative-maintenance-bulawayo',
   '/contact',
   '/service-desk',
 ]);
